@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/UI/TitleScene.unity
+    guid: 5163078403126de468d0a6cb3161d39c
+  - enabled: 1
+    path: Assets/Scenes/UI/HomeScene.unity
+    guid: 7b09874c0861574439d88f3e7c56dbaf
+  - enabled: 1
+    path: Assets/Scenes/UI/MazeSelectScene.unity
+    guid: 5b6aa4eb24574ec49ba20ea8e66b993f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/CreateStage.unity
+    guid: 8cf54e661a48e6c4b88ecb8f72e67e11
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_1.unity
+    guid: b1001c02d40bcd846b7b13580c289ca8
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_2.unity
+    guid: adfdcc3369779e743ad19bef12a0f00f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_3.unity
+    guid: 1ae72cce622caf74e8c0cc3863251b8d
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_4.unity
+    guid: 50543a9c519b46f4bb26ad52789f705b
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_5.unity
+    guid: eea8a9641fa0a914cbc38787715c26ac
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_6.unity
+    guid: 760f16ef5ed1b854ebe943b25b0aeb39
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_7.unity
+    guid: 3a0b944321501e04eb8bee3e8e04a62b
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_8.unity
+    guid: ae2dbaaa67f25684e858a6a50a5224a5
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_1.unity
+    guid: e46fa228c721d084ebca1edf10693a8b
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_2.unity
+    guid: 7bb251c1bfa9ca54ab045003b1fc34f2
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_3.unity
+    guid: 7ef72dd72fa92e34588f91328ca2b01d
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_4.unity
+    guid: 24efea200fccda14b9ab8dc30efee88c
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_5.unity
+    guid: 9d5b3dc53b0cd3a4ba7095cbaea5d044
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_6.unity
+    guid: f22fd3b9aac0d8241894c8728682d73f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_7.unity
+    guid: b545c34fa88a4664aa539320a4040f1a
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_8.unity
+    guid: 68732988893eb7540b78c49d46b0bc3c
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_1.unity
+    guid: f2135f46d1d57f14ca17265d4e1e8a4f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_2.unity
+    guid: 384ed59fecefa6d4295d0cd5ab117eba
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_3.unity
+    guid: cfd57c330d59a17458862a8421de1171
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_4.unity
+    guid: 80c96a56a766b1044a347f0d9978efb8
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_5.unity
+    guid: 38e276bb62927f5458b940a920cc0064
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_6.unity
+    guid: 56e0bd83af7a597489a4021fb4bc2f6e
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_7.unity
+    guid: 1de5a67ba6d4905408aa69454d34d67d
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_8.unity
+    guid: e1606d5966065ab4badb266d965184ce
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_1.unity
+    guid: 096727a73e2cbce41a34c597bf8c0172
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_2.unity
+    guid: 5c49ef63e79449a4fb9325b3ea4a4329
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_3.unity
+    guid: c806dc4c1bd291347aebf647006f2a61
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_4.unity
+    guid: 771c7b235ccace046a1d676a45e3f1ac
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_5.unity
+    guid: e266fe0b224d1ae4d97327c35b6f825f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_6.unity
+    guid: 53d57a72ceaffdf4daa9265fedf0e748
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_7.unity
+    guid: 1e2be024b56c8f544894449eb92b3521
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Sky/Sky_Stage_8.unity
+    guid: fc48af907991deb49aaffc26fa790aa7
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Season/Season_Stage_1.unity
+    guid: b1438808841450c44afbba48c9c3ab0d
+  - enabled: 1
+    path: Assets/Scenes/UI/ResultScene.unity
+    guid: 79b905edda041c941a78f2014bd7f4e9
+  - enabled: 1
+    path: Assets/Scenes/UI/RankingScene.unity
+    guid: a7212cd0119b6fa41ba83e8841fc7654
+  - enabled: 1
+    path: Assets/Scenes/UI/ChangeCharacterScene.unity
+    guid: 636be93d45b71cc499e0e5341f9b0013
+  - enabled: 1
+    path: Assets/Scenes/UI/MenuScene.unity
+    guid: 22eab545c480aa14bace6f411ec12175
+  m_configObjects: {}

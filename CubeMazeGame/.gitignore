@@ -1,0 +1,126 @@
+# Project-specific additions to the repository's Unity rules.
+
+# Signing keys and local credentials
+/AndroidKeyStore/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.keystore.meta
+*.jks.meta
+*.p12.meta
+*.pfx.meta
+*.p8.meta
+*.pem.meta
+*.key.meta
+*.mobileprovision.meta
+key.properties
+keystore.properties
+local.properties
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# PlayFab settings may contain the developer secret key.
+PlayFabSharedSettings.asset
+PlayFabSharedSettings.asset.meta
+
+# Firebase configuration and derived Android resources
+google-services*.json
+google-services*.json.meta
+GoogleService-Info*.plist
+GoogleService-Info*.plist.meta
+*-firebase-adminsdk-*.json
+*-firebase-adminsdk-*.json.meta
+serviceAccountKey.json
+serviceAccountKey.json.meta
+/Assets/Plugins/Android/FirebaseApp.androidlib/
+/Assets/Plugins/Android/FirebaseApp.androidlib.meta
+/Assets/Plugins/Android/FirebaseCrashlytics.androidlib/
+/Assets/Plugins/Android/FirebaseCrashlytics.androidlib.meta
+
+# Android dependency resolver output
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+/ProjectSettings/AndroidResolverDependencies.xml
+
+# Temporarily exclude imported assets pending redistribution review.
+/Assets/AllSkyFree/
+/Assets/AllSkyFree.meta
+/Assets/Cartoon_Texture_Pack/
+/Assets/Cartoon_Texture_Pack.meta
+/Assets/Fonts/
+/Assets/Fonts.meta
+/Assets/GUI_Parts/
+/Assets/GUI_Parts.meta
+/Assets/OArielG/
+/Assets/OArielG.meta
+/Assets/RPGMaker/
+/Assets/RPGMaker.meta
+/Assets/SGT3V/
+/Assets/SGT3V.meta
+/Assets/Simple Scroll-Snap/
+/Assets/Simple Scroll-Snap.meta
+/Assets/TextMesh Pro/
+/Assets/TextMesh Pro.meta
+/Assets/Thaleah_PixelFont/
+/Assets/Thaleah_PixelFont.meta
+/Assets/UGUIMiniMap/
+/Assets/UGUIMiniMap.meta
+/Assets/UI Soundpack/
+/Assets/UI Soundpack.meta
+/Assets/Versatile Studio Assets/
+/Assets/Versatile Studio Assets.meta
+/Assets/_Heathen Engineering/
+/Assets/_Heathen Engineering.meta
+
+# Third-party SDKs, plug-ins and supporting resources
+/Assets/AdMelSdk/
+/Assets/AdMelSdk.meta
+/Assets/Editor Default Resources/Firebase/
+/Assets/Editor Default Resources/Firebase.meta
+/Assets/ExternalDependencyManager/
+/Assets/ExternalDependencyManager.meta
+/Assets/Firebase/
+/Assets/Firebase.meta
+/Assets/GoogleMobileAds/
+/Assets/GoogleMobileAds.meta
+/Assets/PlayFabEditorExtensions/
+/Assets/PlayFabEditorExtensions.meta
+/Assets/PlayFabSDK/
+/Assets/PlayFabSDK.meta
+/Assets/Plugins/Android/GoogleMobileAdsPlugin.androidlib/
+/Assets/Plugins/Android/GoogleMobileAdsPlugin.androidlib.meta
+/Assets/Plugins/Demigiant/
+/Assets/Plugins/Demigiant.meta
+/Assets/Plugins/iOS/
+/Assets/Plugins/iOS.meta
+/Assets/Plugins/tvOS/
+/Assets/Plugins/tvOS.meta
+/Assets/Editor Default Resources/CrashlyticsSettings.asset
+/Assets/Editor Default Resources/CrashlyticsSettings.asset.meta
+/Assets/Plugins/Android/googlemobileads-unity.aar
+/Assets/Plugins/Android/googlemobileads-unity.aar.meta
+/Assets/Resources/DOTweenSettings.asset
+/Assets/Resources/DOTweenSettings.asset.meta
+
+# Local editor state, reports and build output
+/.vscode/
+/.idea/
+/.vsconfig
+/CodeCoverage/
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+*.log
+*.ipa
+*.aab.meta
+*.apk.meta
+*.unitypackage.meta
+.DS_Store
+Thumbs.db
+Desktop.ini
