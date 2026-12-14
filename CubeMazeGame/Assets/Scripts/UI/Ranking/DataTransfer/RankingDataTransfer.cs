@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Data;
 
 /// <summary>
@@ -14,4 +14,11 @@ public static class RankingDataTransfer
 
     // ランキング報酬
     public static List<MazeRankingReward> mazeRankingReward;
+
+    public static void Set(MazeTerrain terrain, int level, List<MazeRankingReward> rewards)
+    {
+        mazeTerrain = terrain;
+        mazeLevel = level;
+        mazeRankingReward = rewards;
+    }
 }

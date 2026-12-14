@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Data;
 using UnityEngine;
 
@@ -32,7 +32,7 @@ namespace Menu
 
         private IMenuDetailDialogDelegate dialogDelegate = null;
 
-        private List<GameObject> menuDetailGameObjectList = null;
+        private readonly Dictionary<MenuType, GameObject> panels = new Dictionary<MenuType, GameObject>();
 
         private NotificationDataList notificationDataList;
 
@@ -42,7 +42,7 @@ namespace Menu
 
         private MenuType menuType;
 
-        public void Init(IMenuDetailDialogDelegate dialogDelegate, MenuType type, NotificationDataList notificationDataList)
+        public void Init(IMenuDetailDialogDelegate dialogDelegate, MenuType type, NotificationDataList notificationDataList, bool bgmEnabled)
         {
             // ダイアログ基盤の初期化
             this.Init(MenuString.GetMenuName(type), OnOkButton, OnCancelButton);
@@ -51,100 +51,27 @@ namespace Menu
             this.notificationDataList = notificationDataList;
             menuType = type;
 
-            SetMenuDitail(type);
+            SetMenuDetail(type, bgmEnabled);
         }
 
         /// <summary>
         /// メニュー詳細の設定
         /// </summary>
         /// <param name="type"></param>
-        private void SetMenuDitail(MenuType type)
+        private void SetMenuDetail(MenuType type, bool bgmEnabled)
         {
             if (type == MenuType.BgmSetting)
             {
-                initIsPlayBgm = InternalData.GetIsBgmPlay();
+                initIsPlayBgm = bgmEnabled;
                 isPlayBgm = initIsPlayBgm;
             }
 
-            if (menuDetailGameObjectList != null)
+            foreach (var panel in panels) panel.Value.SetActive(panel.Key == type);
+            if (panels.TryGetValue(type, out var existing))
             {
-                bool isFind = false;
-                switch (type)
-                {
-                    case MenuType.Notification:
-                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
-                        {
-                            var notificationArea = menuDetailGameObject.GetComponentInChildren<NotificationArea>();
-                            if (notificationArea != null)
-                            {
-                                menuDetailGameObject.SetActive(true);
-                                notificationArea.UpdateNotificationBody(true);
-                                isFind = true;
-                            }
-                            else
-                            {
-                                menuDetailGameObject.SetActive(false);
-                            }
-                        }
-                        break;
-                    case MenuType.BgmSetting:
-                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
-                        {
-                            var bgmSettingArea = menuDetailGameObject.GetComponentInChildren<BgmSettingArea>();
-                            if (bgmSettingArea != null)
-                            {
-                                menuDetailGameObject.SetActive(true);
-                                isFind = true;
-                            }
-                            else
-                            {
-                                menuDetailGameObject.SetActive(false);
-                            }
-                        }
-                        break;
-                    //case MenuType.Trophy:
-                    //    break;
-                    case MenuType.LicenseList:
-                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
-                        {
-                            var licenseListArea = menuDetailGameObject.GetComponentInChildren<LicenseListArea>();
-                            if (licenseListArea != null)
-                            {
-                                menuDetailGameObject.SetActive(true);
-                                isFind = true;
-                            }
-                            else
-                            {
-                                menuDetailGameObject.SetActive(false);
-                            }
-                        }
-                        break;
-                    case MenuType.PrivacyPolicy:
-                        break;
-                    case MenuType.AccountDelete:
-                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
-                        {
-                            var accountDeleteArea = menuDetailGameObject.GetComponentInChildren<AccountDeleteArea>();
-                            if (accountDeleteArea != null)
-                            {
-                                menuDetailGameObject.SetActive(true);
-                                isFind = true;
-                            }
-                            else
-                            {
-                                menuDetailGameObject.SetActive(false);
-                            }
-                        }
-                        break;
-                    default:
-                        break;
-                }
-
-                if (isFind)
-                {
-                    // 見つかった場合
-                    return;
-                }
+                if (type == MenuType.Notification)
+                    existing.GetComponentInChildren<NotificationArea>().UpdateNotificationBody(true);
+                return;
             }
 
             // メニューのPrefabを取得
@@ -168,13 +95,11 @@ namespace Menu
                     notificationArea.Init(notificationDataList);
                     break;
                 case MenuType.BgmSetting:
-                    var ggmSettingArea = content.GetComponentInChildren<BgmSettingArea>();
+                    var bgmSettingArea = content.GetComponentInChildren<BgmSettingArea>();
 
                     // BGM情報の初期化
-                    ggmSettingArea.Init(this, initIsPlayBgm);
+                    bgmSettingArea.Init(this, initIsPlayBgm);
                     break;
-                //case MenuType.Trophy:
-                //    break;
                 case MenuType.LicenseList:
                     var licenseListArea = content.GetComponentInChildren<LicenseListArea>();
 
@@ -193,11 +118,7 @@ namespace Menu
                     break;
             }
 
-            if (menuDetailGameObjectList == null)
-            {
-                menuDetailGameObjectList = new List<GameObject>();
-            }
-            menuDetailGameObjectList.Add(content);
+            panels.Add(type, content);
         }
 
         private void OnOkButton()

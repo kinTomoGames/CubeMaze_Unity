@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -25,18 +24,10 @@ namespace Menu
             PlayFabClientAPI.GetTitleData(request, result =>
             {
                 Debug.Log("Success GetNotificationData");
-                var notificationResultData = result.Data["NotificationData"];
-
-                // エスケープ文字を正常なJSONに変換
-                string decodedJsonString = notificationResultData.Replace("\\\"", "\"");
-
-                // JSON配列をラップしてパース
-                var notificationDataList = JsonUtility.FromJson<NotificationDataList>(decodedJsonString);
-
-                callback.Invoke(true, notificationDataList);
+                var list = TitleJson.Read<NotificationDataList>(result?.Data, "NotificationData");
+                callback(list?.NotificationData != null && !list.NotificationData.Contains(null), list);
             }, error =>
             {
-                Debug.LogError("Failed GetNotificationData statusCode:" + error.HttpStatus + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false, new NotificationDataList());
             });
         }

@@ -1,10 +1,53 @@
-﻿using System.Collections.Generic;
-using DanielLochner.Assets.SimpleScrollSnap;
+using System.Collections.Generic;
+using Data;
+using GoogleMobileAds.Api;
 using UnityEngine;
+using DanielLochner.Assets.SimpleScrollSnap;
 using UnityEngine.UI;
 
 namespace MazeSelect
 {
+    public abstract class MazeSelectPresenterView : AnimatedScreenView
+    {
+        public abstract void Init(int thumbnailMaxCount, int levelMaxCount);
+        public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
+
+        [SerializeField] private MazeSelectInfoDialog mazeSelectInfoDialog;
+        [SerializeField] private MazeSelectNotOpenDialog mazeSelectNotOpenDialog;
+        [SerializeField] private GameObject mazeSelectInfoDialogGameObject;
+        [SerializeField] private GameObject adMobRewardDialogBackground;
+        [SerializeField] private AdMobRewardDialog adMobRewardDialog;
+        [SerializeField] private AdmobUnitReward admobUnitReward;
+        public void HideInfo() => mazeSelectInfoDialogGameObject.SetActive(false);
+        public void HideReward() => adMobRewardDialogBackground.SetActive(false);
+
+        public void ShowLocked(IMazeSelectNotOpenDialogDelegate listener, string condition)
+        {
+            mazeSelectNotOpenDialog.Init(listener, condition);
+            mazeSelectInfoDialog.gameObject.SetActive(false);
+            mazeSelectNotOpenDialog.gameObject.SetActive(true);
+            mazeSelectInfoDialogGameObject.SetActive(true);
+        }
+
+        public void ShowInfo(IMazeSelectInfoDialogDelegate listener, MazeTerrain terrain, string name,
+            int index, int limit, bool consumes, List<MazeRankingReward> rewards)
+        {
+            mazeSelectInfoDialog.Init(listener, terrain, name, index, limit, consumes, rewards);
+            mazeSelectInfoDialog.gameObject.SetActive(true);
+            mazeSelectNotOpenDialog.gameObject.SetActive(false);
+            mazeSelectInfoDialogGameObject.SetActive(true);
+        }
+
+        public void ShowReward(IAdMobRewardDialog listener, int season)
+        {
+            adMobRewardDialog.Init(listener, season);
+            adMobRewardDialogBackground.SetActive(true);
+        }
+
+        public void PlayReward(System.Action<bool> done) => admobUnitReward.ShowRewardAd(reward => done(reward != null));
+
+    }
+
     public class MazeSelectView : MazeSelectPresenterView, ILevelSelectChildComponent
     {
         // サムネイルパネルのプレハブ
@@ -37,7 +80,7 @@ namespace MazeSelect
             CreateMazeThumbnail(thumbnailMaxCount);
 
             // レベル選択の子ビューを生成する
-            CreateLevelSelevtChildView(levelMaxCount);
+            CreateLevelSelectChildView(levelMaxCount);
         }
 
         public override void SetEventDelegate(IMazeSelectEventDelegate eventDelegate)
@@ -51,7 +94,7 @@ namespace MazeSelect
         /// <param name="selectIndex"></param>
         public void OnSelectedMazeThumbnail(int selectIndex)
         {
-            if (!mazeSelectEventDelegate.IsChangeThmbnail(selectIndex))
+            if (!mazeSelectEventDelegate.IsChangeThumbnail(selectIndex))
             {
                 // サムネイルが同じ場合、何もしない
                 return;
@@ -60,12 +103,12 @@ namespace MazeSelect
             mazeSelectEventDelegate.SetSelectedThumbnailIndex(selectIndex);
 
             // 選択ビューをクリアする
-            ClearLevelSelevtChildView();
-            
+            ClearLevelSelectChildView();
+
             // レベルの最大数を取得する
             var levelCount = mazeSelectEventDelegate.GetLevelCountFromIndex(selectIndex);
             // 選択ビューを生成する
-            CreateLevelSelevtChildView(levelCount);
+            CreateLevelSelectChildView(levelCount);
         }
 
         private void CreateMazeThumbnail(int thumbnailMaxCount)
@@ -80,7 +123,7 @@ namespace MazeSelect
             }
         }
 
-        private void ClearLevelSelevtChildView()
+        private void ClearLevelSelectChildView()
         {
             foreach (var child in levelSelectChildren)
             {
@@ -89,7 +132,7 @@ namespace MazeSelect
             levelSelectChildren.Clear();
         }
 
-        private void CreateLevelSelevtChildView(int levelMaxCount)
+        private void CreateLevelSelectChildView(int levelMaxCount)
         {
             for (int index = 0; index < levelMaxCount; index++)
             {
@@ -110,14 +153,14 @@ namespace MazeSelect
         /// レベルを選択した場合、コールバックされる
         /// </summary>
         /// <param name="level"></param>
-        public void OnSelectLevel(int level, bool isOpen)
+        public void OnSelectLevel(int level)
         {
             if (mazeSelectEventDelegate.IsAnimation())
             {
                 return;
             }
             Debug.Log("OnSelectLevel: " + level);
-            mazeSelectEventDelegate.SelectMaze(level - 1, isOpen);
+            mazeSelectEventDelegate.SelectMaze(level - 1);
         }
     }
 }

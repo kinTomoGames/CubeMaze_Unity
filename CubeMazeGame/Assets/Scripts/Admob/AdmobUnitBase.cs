@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using GoogleMobileAds.Common;
 
@@ -14,7 +14,7 @@ public abstract class AdmobUnitBase : MonoBehaviour
     {
         while (AdmobManager.Instance.IsReady == false)
         {
-            yield return 0;
+            yield return null;
         }
         Initialize();
     }

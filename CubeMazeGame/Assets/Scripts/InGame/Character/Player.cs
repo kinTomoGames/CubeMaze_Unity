@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
-
 
 /// <summary>
 /// プレイヤー設定
@@ -71,7 +70,7 @@ public class Player : MonoBehaviour, ICamera, ILongButton
         if (isForwardPlayer || Input.GetKey(KeyCode.L))
         {
             // 前進する
-            Forword();
+            Forward();
         }
     }
 
@@ -80,40 +79,25 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     /// </summary>
     private void GoalForward()
     {
-        if (!isFinish)
+        if (isFinish) return;
+        timer += Time.deltaTime;
+        if (timer < 1f)
         {
-            // 経過時間を加算
-            timer += Time.deltaTime;
-
-            if (timer >= 1.0f)
-            {
-                // 6秒経過した場合
-                if (timer >= 6.0f)
-                {
-                    // 5秒経過した場合
-                    // タイマーをリセット
-                    timer = 0.0f;
-
-                    isFinish = true;
-
-                    // ゲームマネージャーに終了を通達
-                    gameManager.OnFinishGame();
-                }
-            }
-            else
-            {
-                // スピードをゴール後用に設定
-                speed = goalSpeed;
-                // 前進する
-                Forword();
-            }
+            speed = goalSpeed;
+            Forward();
+            return;
         }
+        if (timer < 6f) return;
+
+        timer = 0f;
+        isFinish = true;
+        gameManager.OnFinishGame();
     }
 
     /// <summary>
     /// プレイヤーを移動させる
     /// </summary>
-    private void Forword()
+    private void Forward()
     {
         Vector3 pos = transform.position;
 

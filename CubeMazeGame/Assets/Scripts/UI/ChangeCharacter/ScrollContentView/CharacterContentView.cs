@@ -1,4 +1,4 @@
-﻿using Data;
+using Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +17,7 @@ namespace ChangeCharacter
 
         private CharacterData characterData = null;
 
-        private ICharacterContentVIewDelegate characterContentVIewDelegate;
+        private ICharacterContentViewDelegate characterContentViewDelegate;
 
         public CharacterData GetCharacterData()
         {
@@ -29,9 +29,9 @@ namespace ChangeCharacter
             return selectFrame.activeSelf;
         }
 
-        public void Init(ICharacterContentVIewDelegate eventDelegate, CharacterData data)
+        public void Init(ICharacterContentViewDelegate eventDelegate, CharacterData data)
         {
-            characterContentVIewDelegate = eventDelegate;
+            characterContentViewDelegate = eventDelegate;
             characterData = data;
 
             characterButton.onClick.AddListener(OnClickCharacter);
@@ -55,10 +55,9 @@ namespace ChangeCharacter
                 return;
             }
             // 選択状態ではない場合、選択状態にする
-            UpdateSelectFrame(true);
 
             // 選択状態だったキャラクターの選択状態を解除するためIDと名前を返却する
-            characterContentVIewDelegate.OnClickCharacter(characterData);
+            characterContentViewDelegate.OnClickCharacter(characterData);
         }
 
         /// <summary>

@@ -1,11 +1,31 @@
-﻿using Home;
-using TMPro;
+using GoogleMobileAds.Api;
+using SeasonStamina;
 using UnityEngine;
+using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Header
 {
+    public abstract class HeaderPresenterView : MonoBehaviour
+    {
+        public abstract void SetSeasonView(int season, string start, string end);
+        public void SetStamina(int count) => seasonStaminaController.Display(count);
+        public abstract void Init(string playerName, int playerLevel);
+        public abstract void SetEventDelegate(IHeaderEventDelegate eventDelegate);
+
+        public abstract void SetBackButtonImage();
+
+        [SerializeField] private SeasonStaminaController seasonStaminaController;
+        [SerializeField] private AdmobUnitBanner banner;
+        public void HideBanner() => banner?.DestroyBanner();
+        public void ShowBanner(AdPosition position)
+        {
+            if (!banner) banner = GameObject.Find("AdMobBanner")?.GetComponent<AdmobUnitBanner>();
+            if (banner) banner.ShowBanner(position);
+        }
+    }
+
     public class HeaderView : HeaderPresenterView
     {
         [SerializeField]
@@ -59,15 +79,15 @@ namespace Header
         /// </summary>
         /// <param name="season"></param>
         /// <param name="seasonDate"></param>
-        public void SetSeasonView(int season, string seasonDate)
+        public override void SetSeasonView(int season, string start, string end)
         {
             seasonText.text = string.Format("Season {0}", season.ToString());
-            seasonDateText.text = seasonDate;
+            seasonDateText.text = $"{start.Split(' ')[0]}～{end.Split(' ')[0]}";
         }
 
         private void OnBackButton()
         {
-            headerEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString());
+            headerEventDelegate.Back();
         }
     }
 }

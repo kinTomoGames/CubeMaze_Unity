@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -38,19 +38,10 @@ namespace API
             PlayFabClientAPI.ExecuteCloudScript(request, result =>
             {
                 Debug.Log("Success RegisterCharacter");
-                bool isSuccess = false;
-                if (result.FunctionResult != null)
-                {
-                    // JSON文字列をパース
-                    GrantedItemsResponse response = JsonUtility.FromJson<GrantedItemsResponse>(result.FunctionResult.ToString());
-                    
-                    isSuccess = response.grantedItems;
-                }
-                Debug.Log("Server Response isSuccess:" + isSuccess);
-                callback.Invoke(isSuccess);
+                var response = TitleJson.Parse<GrantedItemsResponse>(result?.FunctionResult?.ToString());
+                callback(result?.Error == null && response?.grantedItems == true);
             }, error =>
             {
-                Debug.Log("Failed RegisterCharacter statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });
         }
@@ -58,7 +49,7 @@ namespace API
         /// <summary>
         /// 所持キャラクター名リストを取得する
         /// </summary>
-        public static void GetHavingCharaccterNameList(Action<bool, List<string>> callback)
+        public static void GetOwnedCharacterNames(Action<bool, List<string>> callback)
         {
             PlayFabClientAPI.GetUserInventory(new GetUserInventoryRequest(), result =>
             {
@@ -66,10 +57,10 @@ namespace API
 
                 List<string> characterList = new List<string>();
                 // 所持アイテムの情報を取得
+                if (result?.Inventory == null) { callback(false, characterList); return; }
                 foreach (var item in result.Inventory)
                 {
-                    Debug.Log($"GetCharaccterList ItemID: {item.ItemId}, ItemName: {item.DisplayName}, ItemRemaining: {item.RemainingUses}");
-                    if (item.ItemId.Contains("_Character"))
+                    if (item?.ItemId?.Contains("_Character") == true)
                     {
                         // キャラクターの場合
                         // _Character部分を排除した個所をキャラクター名とする
@@ -81,7 +72,6 @@ namespace API
                 callback.Invoke(true, characterList);
             }, error =>
             {
-                Debug.LogError("Failed GetCharaccterList statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false, new List<string>());
             });
         }
@@ -110,7 +100,6 @@ namespace API
             }, error =>
             {
                 // エラー時
-                Debug.LogError("Failed SaveUseCharacterName statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });
         }

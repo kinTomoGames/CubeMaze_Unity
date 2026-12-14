@@ -1,11 +1,41 @@
-﻿using System.Collections;
+using UnityEngine;
+using Data;
 using System.Collections.Generic;
 using TMPro;
-using UnityEngine;
 using UnityEngine.UI;
 
 namespace Ranking
 {
+    public abstract class RankingPresenterView : ContentScreenView
+    {
+        public void AddScrollContent(int rank, int level, string name, int scoreTime, string useCharacterName)
+        {
+            GameObject content = Instantiate(rankingContentViewObject, rankingScrollContentTransform);
+            var rankingContentView = content.GetComponentInChildren<RankingContentView>();
+            if (rankingContentView != null)
+            {
+                rankingContentView.Init(rank, level, name, scoreTime, useCharacterName);
+            }
+        }
+
+        public void HideRewards() => rankingRewardDialogBackground.SetActive(false);
+
+        public void ShowRewards(IRankingRewardDialogDelegate listener, List<MazeRankingReward> rewards)
+        {
+            rankingRewardDialog.Init(listener, rewards);
+            rankingRewardDialogBackground.SetActive(true);
+        }
+
+        public abstract void SetMyRankingInfo(int myRank, string time);
+        public abstract void Init(string mazeNameText, bool isSeason);
+        public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
+
+        [SerializeField] private Transform rankingScrollContentTransform;
+        [SerializeField] private GameObject rankingContentViewObject;
+        [SerializeField] private GameObject rankingRewardDialogBackground;
+        [SerializeField] private RankingRewardDialog rankingRewardDialog;
+    }
+
     public class RankingView : RankingPresenterView
     {
         [SerializeField]
@@ -40,7 +70,7 @@ namespace Ranking
             rankingEventDelegate = eventDelegate;
         }
 
-        public void SetMyRankingInfo(int myRank, string myRankingTimeText)
+        public override void SetMyRankingInfo(int myRank, string myRankingTimeText)
         {
             myRankingText.text = myRank > 0 ? string.Format("{0}位", myRank.ToString()) : "圏外";
             this.myRankingTimeText.text = myRankingTimeText != null ? myRankingTimeText : "-";

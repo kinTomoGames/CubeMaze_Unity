@@ -1,5 +1,3 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +5,7 @@ namespace MazeSelect
 {
     public interface ILevelSelectChildComponent
     {
-        public void OnSelectLevel(int level, bool isOpen);
+        public void OnSelectLevel(int level);
     }
 
     public class LevelSelectChildComponent : MonoBehaviour
@@ -25,13 +23,10 @@ namespace MazeSelect
 
         private int levelNumber;
 
-        private bool isOpen = false;
-        
         public void Init(ILevelSelectChildComponent mazeSelectView, int levelNumber, bool isOpen)
         {
             this.mazeSelectView = mazeSelectView;
             this.levelNumber = levelNumber;
-            this.isOpen = isOpen;
 
             this.text.text = levelNumber.ToString();
             lockImageObject.SetActive(!isOpen);
@@ -41,7 +36,7 @@ namespace MazeSelect
 
         private void OnClick()
         {
-            mazeSelectView.OnSelectLevel(levelNumber, isOpen);
+            mazeSelectView.OnSelectLevel(levelNumber);
         }
     }
 }

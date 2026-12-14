@@ -1632,7 +1632,6 @@ GameObject:
   - component: {fileID: 1492405237}
   - component: {fileID: 1492405242}
   - component: {fileID: 1492405241}
-  - component: {fileID: 1492405243}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1742,14 +1741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 1492405242}
-  model: {fileID: 1492405243}
-  overViewAnimationHander: {fileID: 782379310}
-  overView: {fileID: 1880155151}
-  loadingView: {fileID: 1975049581}
   headerPresenter: {fileID: 6246251135253635032}
-  banner: {fileID: 113137966}
-  errorDialogBackground: {fileID: 1462745865}
-  errorDialog: {fileID: 1462745864}
 --- !u!114 &1492405242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1766,18 +1758,12 @@ MonoBehaviour:
   charChangeButton: {fileID: 955544706}
   charTrainingButton: {fileID: 1948329026}
   menuButton: {fileID: 1970920365}
---- !u!114 &1492405243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1492405236}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b65708029d5f1646956547cb33ac8ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  overViewAnimationHander: {fileID: 782379310}
+  overView: {fileID: 1880155151}
+  loadingView: {fileID: 1975049581}
+  banner: {fileID: 113137966}
+  errorDialogBackground: {fileID: 1462745865}
+  errorDialog: {fileID: 1462745864}
 --- !u!1 &1594744467
 GameObject:
   m_ObjectHideFlags: 0
@@ -3104,7 +3090,7 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+    - target: {fileID: 1598866692687974067, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
       propertyPath: banner
       value: 
       objectReference: {fileID: 113137966}

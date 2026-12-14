@@ -1,27 +1,19 @@
-using PlayFab;
 using PlayFab.ClientModels;
-using UnityEngine;
 using System;
 using UnityEngine.Events;
 using MasterData;
 
 namespace Title
 {
-    public class TitleModel : MonoBehaviour
+    public sealed class TitleModel
     {
-        private bool isCreateAccount;
-        private string customId;
+        private readonly TitleLoginService loginService;
+        private readonly TitleUserDataStore dataStore;
+        private readonly TitleAdMobSettings adMobSettings;
+        private readonly TitleMazeProgressService mazeProgressService;
+        private readonly TitlePlayerProfileService playerProfileService;
 
-        private UnityAction<bool> callback;
-        private string registerPlayerName;
-
-        private TitleLoginService loginService;
-        private TitleUserDataStore dataStore;
-        private TitleAdMobSettings adMobSettings;
-        private TitleMazeProgressService mazeProgressService;
-        private TitlePlayerProfileService playerProfileService;
-
-        private void Awake()
+        public TitleModel()
         {
             dataStore = new TitleUserDataStore();
             loginService = new TitleLoginService();
@@ -30,72 +22,37 @@ namespace Title
             playerProfileService = new TitlePlayerProfileService(dataStore);
         }
 
-        public void LoginApiProcess(UnityAction<bool> action, string registerPlayerName = null)
-        {
-            callback = action;
-            this.registerPlayerName = registerPlayerName;
-
-            customId = LoadCustomID();
-
-            loginService.LoginWithCustomId(customId, isCreateAccount, OnSuccessLogin, OnErrorLogin);
-        }
-
-        private void OnSuccessLogin(LoginResult result)
-        {
-            if (isCreateAccount && !result.NewlyCreated)
-            {
-                Debug.LogWarning("CustomId already used:" + customId);
-                LoginApiProcess(callback, registerPlayerName);
-                return;
-            }
-
-            MasterDataManager.instance.SetMasterData(result);
-            adMobSettings.Apply(result);
-
-            if (result.NewlyCreated)
-            {
-                Debug.Log("Create Success");
-                SaveCustomID();
-                SavePlayFabId(result.PlayFabId);
-                playerProfileService.SetPlayerName(registerPlayerName, callback);
-            }
-            else
-            {
-                Debug.Log("Login Success");
-
-                SaveUserDataFromLogin(result);
-                callback.Invoke(true);
-            }
-        }
-
-        private void OnErrorLogin(PlayFabError error)
-        {
-            Debug.LogError("Login Error Statas Code:" + error.Error);
-            Debug.LogError("Login Error:" + error.GenerateErrorReport());
-            callback.Invoke(false);
-        }
-
-        private string LoadCustomID()
+        public void LoginApiProcess(UnityAction<bool> action, string registerPlayerName = null, int attemptsLeft = 3)
         {
             string id = dataStore.LoadCustomId();
-            isCreateAccount = string.IsNullOrEmpty(id);
+            bool create = string.IsNullOrEmpty(id);
+            if (create) id = dataStore.CreateCustomId();
 
-            if (isCreateAccount)
+            loginService.LoginWithCustomId(id, create, result =>
             {
-                return dataStore.CreateCustomId();
-            }
-
-            return id;
-        }
-
-        private void SaveCustomID()
-        {
-            dataStore.SaveCustomId(customId);
-        }
-
-        private void SavePlayFabId(string playFabId)
-        {
-            dataStore.SavePlayFabId(playFabId);
+                if (result?.InfoResultPayload?.TitleData == null || MasterDataManager.instance == null)
+                {
+                    action(false);
+                    return;
+                }
+                if (create && !result.NewlyCreated)
+                {
+                    if (attemptsLeft > 1) LoginApiProcess(action, registerPlayerName, attemptsLeft - 1);
+                    else action(false);
+                    return;
+                }
+                MasterDataManager.instance.SetMasterData(result);
+                adMobSettings.Apply(result);
+                if (result.NewlyCreated)
+                {
+                    dataStore.SaveCustomId(id);
+                    dataStore.SavePlayFabId(result.PlayFabId);
+                    playerProfileService.SetPlayerName(registerPlayerName, action);
+                    return;
+                }
+                SaveUserDataFromLogin(result);
+                action(true);
+            }, _ => action(false));
         }
 
         public bool IsCreateAccount()
@@ -111,29 +68,29 @@ namespace Title
 
             if (userData != null)
             {
-                if (userData.TryGetValue("Name", out UserDataRecord name))
+                if (userData.TryGetValue("Name", out UserDataRecord name) && name?.Value != null)
                 {
                     dataStore.SavePlayerName(name.Value);
                 }
-                if (userData.TryGetValue("Level", out UserDataRecord level))
+                if (userData.TryGetValue("Level", out UserDataRecord level) && int.TryParse(level?.Value, out var levelValue))
                 {
-                    dataStore.SavePlayerLevel(int.Parse(level.Value));
+                    dataStore.SavePlayerLevel(levelValue);
                 }
-                if (userData.TryGetValue("Exp", out UserDataRecord exp))
+                if (userData.TryGetValue("Exp", out UserDataRecord exp) && int.TryParse(exp?.Value, out var expValue))
                 {
-                    dataStore.SavePlayerExp(int.Parse(exp.Value));
+                    dataStore.SavePlayerExp(expValue);
                 }
-                if (userData.TryGetValue("UseCharacter", out UserDataRecord useCharacter))
+                if (userData.TryGetValue("UseCharacter", out UserDataRecord useCharacter) && useCharacter?.Value != null)
                 {
                     dataStore.SaveUseCharacter(useCharacter.Value);
                 }
-                if (userData.TryGetValue("SeasonStamina", out UserDataRecord seasonStamina))
+                if (userData.TryGetValue("SeasonStamina", out UserDataRecord seasonStamina) && int.TryParse(seasonStamina?.Value, out var seasonStaminaValue))
                 {
-                    dataStore.SaveNowSeasonStamina(int.Parse(seasonStamina.Value));
+                    dataStore.SaveNowSeasonStamina(seasonStaminaValue);
                 }
-                if (userData.TryGetValue("IsBgmPlay", out UserDataRecord isBgmPlay))
+                if (userData.TryGetValue("IsBgmPlay", out UserDataRecord isBgmPlay) && bool.TryParse(isBgmPlay?.Value, out var isBgmPlayValue))
                 {
-                    dataStore.SaveIsBgmPlay(bool.Parse(isBgmPlay.Value));
+                    dataStore.SaveIsBgmPlay(isBgmPlayValue);
                 }
             }
 

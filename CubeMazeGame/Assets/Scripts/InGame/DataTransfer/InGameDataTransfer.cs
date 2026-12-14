@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Data;
 
 /// <summary>
@@ -24,12 +24,5 @@ public static class InGameDataTransfer
     // 迷路のマップ拡大上限
     public static int fullScreenMaxCount = 1;
 
-    // 分タイマー
-    public static int timerMinutes;
-
-    // 秒タイマー
-    public static int timerSeconds;
-
-    // ミリ秒タイマー
-    public static int timerMilliseconds;
+    public static ClearTime clearTime;
 }

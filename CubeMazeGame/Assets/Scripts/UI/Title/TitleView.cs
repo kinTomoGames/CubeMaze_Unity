@@ -1,8 +1,20 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Title
 {
+    public abstract class TitlePresenterView : ScreenView
+    {
+        public abstract void Init();
+        public abstract void SetEventDelegate(ITitleEventDelegate eventDelegate);
+        public abstract void SetStartButton();
+
+        [SerializeField] private GameObject dialog;
+        [SerializeField] private AccountCreateDialog accountCreateDialog;
+        public void ShowRegistration(bool visible) => dialog.SetActive(visible);
+        public void BindRegistration(IAccountCreateDialog listener) => accountCreateDialog.Init(listener);
+    }
+
     public class TitleView : TitlePresenterView
     {
         [SerializeField]
@@ -39,9 +51,6 @@ namespace Title
             if (isClicked) return;
 
             isClicked = true;
-
-            // チェック画像のアニメーションを停止させる
-            //checkImageAnimator.enabled = false;
 
             titleEventDelegate.OnStartButton();
         }

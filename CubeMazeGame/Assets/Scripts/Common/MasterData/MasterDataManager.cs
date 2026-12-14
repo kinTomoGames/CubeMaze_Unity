@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using PlayFab.ClientModels;
 using UnityEngine;
@@ -56,14 +56,13 @@ namespace MasterData
 
         public void SetMasterData(LoginResult result)
         {
-            if (result.InfoResultPayload.TitleData.TryGetValue("LevelMasterData", out string jsonText))
+            var levels = TitleJson.Read<LevelMasterDataList>(result?.InfoResultPayload?.TitleData, "LevelMasterData");
+            if (levels?.LevelMasterData != null)
             {
-                // レベルマスターデータに格納
-                LevelMasterDataList levelMasterData = JsonUtility.FromJson<LevelMasterDataList>(jsonText);
-
-                // List<DataItem> を Dictionary<int, int> に変換
-                foreach (var dataItem in levelMasterData.LevelMasterData)
+                masterData.LevelMasterDataDictionary.Clear();
+                foreach (var dataItem in levels.LevelMasterData)
                 {
+                    if (dataItem == null) continue;
                     int level = dataItem.level;
 
                     if (!masterData.LevelMasterDataDictionary.ContainsKey(level))

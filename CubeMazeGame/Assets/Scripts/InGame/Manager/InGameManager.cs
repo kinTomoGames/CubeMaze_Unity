@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -10,8 +10,8 @@ public class InGameManager : MonoBehaviour
     [SerializeField]
     private StartCountDownTimer startCountDownTimer = default;
 
-    [SerializeField]
-    private LongButtonComponent forwardButoon = default;
+    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("forwardButoon")]
+    private LongButtonComponent forwardButton = default;
 
     [SerializeField]
     private Timer timer = default;
@@ -87,7 +87,7 @@ public class InGameManager : MonoBehaviour
                 fullScreenCountTextArea.SetActive(true);
                 return;
             }
-            
+
             if (value)
             {
                 // マップ拡大時
@@ -112,7 +112,7 @@ public class InGameManager : MonoBehaviour
 
     void Start()
     {
-        startCountDownTimer.OnStartCoundDown(OnEndStartCountDownTimer);
+        startCountDownTimer.StartCountdown(OnEndStartCountDownTimer);
 
         fullScreenMaxCount = InGameDataTransfer.fullScreenMaxCount;
         fullScreenCountText.text = string.Format("{0} / {1}", fullScreenCount, fullScreenMaxCount);
@@ -131,21 +131,15 @@ public class InGameManager : MonoBehaviour
             fullScreenCountTextArea.SetActive(true);
         }
 
-        // PlayerプレハブをGameObject型で取得
-        GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));
-        // Playerプレハブを元に、インスタンスを生成、
-        GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 3f, 2.5f), Quaternion.identity);
-
-        // プレイヤー情報を取得する
-        player = playerInstance.GetComponent<Player>();
+        player = CharacterFactory.CreatePlayer(InGameDataTransfer.useCharacter);
         // プレイヤーにInGameManagerインスタンスを渡す
         player.SetGameManager(this);
-        
+
         // ミニマップにプレイヤーを登録する
         miniMap.Target = player.transform;
 
         // プレイヤー情報が必要なクラスに共有
-        forwardButoon.SetGameObject(player.gameObject);
+        forwardButton.SetGameObject(player.gameObject);
 
         // BGMの再生
         PlayInGameBgm();
@@ -207,18 +201,7 @@ public class InGameManager : MonoBehaviour
     /// </summary>
     public void OnFinishGame()
     {
-        // タイムを取得する
-        string[] times = timer.GetTime();
-
-        // マジックナンバーになってしまっているが、00:00.00の順で配列に入れている
-        string minutes = times[0];
-        string seconds = times[1];
-        string Milliseconds = times[2];
-
-        // クリアタイムを引き継ぐためにデータを格納
-        InGameDataTransfer.timerMinutes = int.Parse(minutes);
-        InGameDataTransfer.timerSeconds = int.Parse(seconds);
-        InGameDataTransfer.timerMilliseconds = int.Parse(Milliseconds);
+        InGameDataTransfer.clearTime = timer.Current;
 
         // シーン移動
         SceneLoader.Instance.LoadSceneAsync(OutGameScenes.ResultScene.ToString());

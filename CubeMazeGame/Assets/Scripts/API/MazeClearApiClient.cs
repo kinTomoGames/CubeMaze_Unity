@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -29,7 +29,7 @@ namespace Api
             var clearLevelKeyList = new List<string>();
             foreach (MazeTerrain terrain in Enum.GetValues(typeof(MazeTerrain)))
             {
-                clearLevelKeyList.Add(string.Format("{0}_ClearLevel", terrain.ToString()));
+                clearLevelKeyList.Add(MazeRules.LevelKey(terrain));
             }
 
             var request = new GetUserDataRequest
@@ -49,7 +49,7 @@ namespace Api
                     if (result.Data != null && result.Data.ContainsKey(key))
                     {
                         // クリアレベルがある場合
-                        clearLevel = int.Parse(result.Data[key].Value);
+                        if (!int.TryParse(result.Data[key]?.Value, out clearLevel)) { callback(false, null); return; }
                     }
                     else
                     {

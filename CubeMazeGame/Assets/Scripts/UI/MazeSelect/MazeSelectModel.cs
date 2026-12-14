@@ -1,61 +1,56 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using API;
 using Data;
-using UnityEngine;
+using SeasonStamina;
 
 namespace MazeSelect
 {
-    public interface IMazeSelectModelEventDelegate
+    public sealed class MazeSelectModel
     {
-        public void OnMazeData(bool isSuccess, List<MazeData> mazeData, int season);
-    }
+        public MazeSelectManager Stages { get; } = new MazeSelectManager();
+        private readonly SeasonStaminaService stamina = new SeasonStaminaService(new SeasonStaminaStore());
 
-    public class MazeSelectModel
-    {
-        private IMazeSelectModelEventDelegate eventDelegate;
-
-        /// <summary>
-        /// 迷路データを取得する
-        /// </summary>
-        /// <param name="eventDelegate">コールバック</param>
-        public void GetMazeData(IMazeSelectModelEventDelegate eventDelegate)
+        public void GetMazeData(Action<bool, int> done)
         {
-            this.eventDelegate = eventDelegate;
-
-            MazeDataManager.LoadData(OnLoadData);
-        }
-
-        /// <summary>
-        /// 迷路データを取得した後のコールバック
-        /// </summary>
-        /// <param name="data">迷路データリスト</param>
-        private void OnLoadData(bool isSuccess, List<MazeData> data, int season)
-        {
-            eventDelegate.OnMazeData(isSuccess, data, season);
-        }
-
-        /// <summary>
-        /// シーズンの取得
-        /// </summary>
-        /// <param name="callback"></param>
-        public void GetSeason(Action<bool, int> callback)
-        {
-            SeasonApi.GetSeason((isSuccess, seasonDateList, seasonData) =>
+            MazeDataManager.LoadData((ok, stages, season) =>
             {
-                var season = seasonData != null ? seasonData.season : 0;
-                callback.Invoke(isSuccess, season);
+                if (ok)
+                {
+                    Stages.Init();
+                    foreach (var stage in stages) Stages.Add(stage);
+                }
+                done(ok, season);
             });
         }
 
-        /// <summary>
-        /// 使用キャラクターを取得する
-        /// </summary>
-        /// <returns></returns>
-        public string GetUseCharacter()
+        public void EnterSeason(int selected, Action<SeasonEntry> done)
         {
-            return InternalData.GetUseCharacterName();
+            SeasonApi.GetSeason((success, _, current) =>
+            {
+                if (!success) { done(SeasonEntry.Failed); return; }
+                stamina.Enter(selected, current.season, done);
+            });
+        }
+
+        public bool CostsStamina(int index, int current) =>
+            SeasonStaminaService.RequiresStamina(index + 1, current);
+
+        public bool IsSeason(int terrain, int index) => Stages.Stage(terrain, index).sceneName.Contains("Season");
+
+        public void PrepareRanking(MazeTerrain terrain, int level, List<MazeRankingReward> rewards) =>
+            RankingDataTransfer.Set(terrain, level, rewards);
+
+        public string PrepareGame(int terrain, int index)
+        {
+            var stage = Stages.Stage(terrain, index);
+            InGameDataTransfer.mazeTerrain = stage.terrain;
+            InGameDataTransfer.mazeLevel = index + 1;
+            InGameDataTransfer.useCharacter = InternalData.GetUseCharacterName();
+            InGameDataTransfer.mazeExp = stage.exp;
+            InGameDataTransfer.fullScreenMaxCount = stage.fullScreenMaxCount;
+            InGameDataTransfer.mazeRankingRewards = stage.rankingRewards;
+            return stage.sceneName;
         }
     }
 }

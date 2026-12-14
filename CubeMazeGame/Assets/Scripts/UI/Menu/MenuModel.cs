@@ -1,33 +1,21 @@
-﻿using System;
+using System;
 using API;
 using Data;
-using UnityEngine;
 
 namespace Menu
 {
-    public class MenuModel : MonoBehaviour
+    public sealed class MenuModel
     {
-        /// <summary>
-        /// 通知データを取得する
-        /// </summary>
-        /// <param name="callback"></param>
-        public void GetNotificationData(Action<bool, NotificationDataList> callback)
-        {
-            NotificationDataApi.GetNotificationData((isSuccess, dataList) =>
-            {
-                callback.Invoke(isSuccess, dataList);
-            });
-        }
+        public void GetNotificationData(Action<bool, NotificationDataList> callback) =>
+            NotificationDataApi.GetNotificationData(callback);
 
-        /// <summary>
-        /// BGM再生の設定保存
-        /// </summary>
-        /// <param name="isPlayBgm"></param>
-        /// <param name="callback"></param>
+        public bool IsBgmPlaying => InternalData.GetIsBgmPlay();
+
         public void SavePlayBgmSetting(bool isPlayBgm, Action<bool> callback)
         {
             PlayBgmSettingApi.SavePlayBgmSetting(isPlayBgm, isSuccess =>
             {
+                if (isSuccess) InternalData.SaveIsBgmPlay(isPlayBgm);
                 callback.Invoke(isSuccess);
             });
         }

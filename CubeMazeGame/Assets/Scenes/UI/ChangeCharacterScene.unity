@@ -1659,9 +1659,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1391182241}
-    - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1391182240}
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
@@ -1689,6 +1686,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0bbfa5b90842a4da925c2ddfe2cdfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterScrollContentTransform: {fileID: 1004460636}
+  characterContentViewObject: {fileID: 4926223392459881802, guid: ea07a59b6839bdc4f9479a732c749f8c, type: 3}
+  overViewAnimationHander: {fileID: 1208442171}
+  overView: {fileID: 1208442170}
+  loadingView: {fileID: 1686750537}
+  selectOkButton: {fileID: 931508458}
+  banner: {fileID: 456420907}
+  errorDialogBackground: {fileID: 706768458}
+  errorDialog: {fileID: 706768457}
 --- !u!114 &1391182240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1702,29 +1708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 1391182239}
-  model: {fileID: 1391182241}
-  characterScrollContentTransform: {fileID: 1004460636}
-  characterContentViewObject: {fileID: 4926223392459881802, guid: ea07a59b6839bdc4f9479a732c749f8c, type: 3}
-  overViewAnimationHander: {fileID: 1208442171}
-  overView: {fileID: 1208442170}
-  loadingView: {fileID: 1686750537}
   headerPresenter: {fileID: 1767615466}
-  selectOkButton: {fileID: 931508458}
-  banner: {fileID: 456420907}
-  errorDialogBackground: {fileID: 706768458}
-  errorDialog: {fileID: 706768457}
---- !u!114 &1391182241
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1391182238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a58169ddda686e41ab52f869d2ebebb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1648171765
 GameObject:
   m_ObjectHideFlags: 0
@@ -2305,7 +2289,7 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+    - target: {fileID: 1598866692687974067, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
       propertyPath: banner
       value: 
       objectReference: {fileID: 456420907}

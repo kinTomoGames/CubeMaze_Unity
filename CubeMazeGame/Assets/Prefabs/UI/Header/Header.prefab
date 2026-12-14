@@ -282,7 +282,6 @@ GameObject:
   - component: {fileID: 1160014068319170426}
   - component: {fileID: 1598866692687974067}
   - component: {fileID: 7446017166902904919}
-  - component: {fileID: 4175178808867004880}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -369,6 +368,8 @@ MonoBehaviour:
   backButtonSprite: {fileID: 21300000, guid: f1737b486a23f634bb246de79b8d4f4b, type: 3}
   seasonText: {fileID: 8002725184522007689}
   seasonDateText: {fileID: 7290362026115498030}
+  seasonStaminaController: {fileID: 6966381775238290608}
+  banner: {fileID: 0}
 --- !u!114 &7446017166902904919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,21 +383,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 1598866692687974067}
-  model: {fileID: 4175178808867004880}
-  seasonStaminaController: {fileID: 6966381775238290608}
-  banner: {fileID: 0}
---- !u!114 &4175178808867004880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1395221896310584795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c0d744afd46b4641ac0f31461950480, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2362773558977073024
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
 using PlayFab.ClientModels;
-using UnityEngine;
 
 namespace API
 {
@@ -23,57 +22,34 @@ namespace API
             // キャラクターのマスターデータを取得する
             PlayFabClientAPI.GetTitleData(request, result =>
             {
-                Debug.Log("Success GetMyCharacterData");
-                var characterResultData = result.Data["CharacterData"];
-
-                // エスケープ文字を正常なJSONに変換
-                string decodedJsonString = characterResultData.Replace("\\\"", "\"");
-
-                // JSON配列をラップしてパース
-                var characterDataList = JsonUtility.FromJson<CharacterDataJsonList>(decodedJsonString);
-
-                // 所持キャラクターリストを取得する
-                CharacterApi.GetHavingCharaccterNameList((isSuccess, characterNameList) =>
+                var items = TitleJson.Read<CharacterDataJsonList>(result?.Data, "CharacterData")?.CharacterData;
+                if (items == null)
                 {
-                    if (!isSuccess)
+                    callback(false, new List<CharacterData>());
+                    return;
+                }
+
+                var catalog = new Dictionary<string, CharacterDataJson>();
+                foreach (var item in items)
+                {
+                    if (!string.IsNullOrEmpty(item?.id)) catalog.TryAdd(item.id, item);
+                }
+
+                CharacterApi.GetOwnedCharacterNames((success, names) =>
+                {
+                    var owned = new List<CharacterData>();
+                    if (success)
                     {
-                        // エラー時
-                        callback.Invoke(false, new List<CharacterData>());
-                        return;
-                    }
-                    // 成功時
-
-                    Debug.Log("GetMyCharacterData characterNameList:" + characterNameList.Count);
-                    List<CharacterData> myCharacterDataList = new List<CharacterData>();
-
-                    var useCharacter = InternalData.GetUseCharacterName();
-
-                    foreach (var characterName in characterNameList)
-                    {
-                        // 現在使用しているキャラクターかどうか
-                        bool isUseCharacter = characterName == useCharacter;
-
-                        // 名前に_Characterを付けるとIDになる
-                        var characterId = characterName + "_Character";
-
-                        foreach (var characterData in characterDataList.CharacterData)
+                        string selected = InternalData.GetUseCharacterName();
+                        foreach (string name in names)
                         {
-                            if (characterId == characterData.id)
-                            {
-                                // 所持キャラクター時
-                                Debug.Log("GetMyCharacterData having item ID:" + characterData.id);
-                                myCharacterDataList.Add(new CharacterData(characterData.id, characterName, 1, characterData.skill_id, isUseCharacter));
-                            }
+                            if (catalog.TryGetValue(name + "_Character", out var item))
+                                owned.Add(new CharacterData(item.id, name, 1, item.skill_id, name == selected));
                         }
                     }
-
-                    callback.Invoke(true, myCharacterDataList);
+                    callback(success, owned);
                 });
-            }, error =>
-            {
-                Debug.LogError("Failed GetMyCharacterData statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                callback.Invoke(false, new List<CharacterData>());
-            });
+            }, _ => callback(false, new List<CharacterData>()));
         }
     }
 }

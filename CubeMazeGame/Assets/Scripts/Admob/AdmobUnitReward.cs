@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using GoogleMobileAds.Api;
 using System;
 
@@ -47,6 +47,7 @@ public class AdmobUnitReward : AdmobUnitBase
         RewardedAd.Load(rewardUnitId, adRequest,
             (RewardedAd ad, LoadAdError error) =>
             {
+                if (!this) { ad?.Destroy(); return; }
                 if (error != null || ad == null)
                 {
                     Debug.LogError("rewarded ad failed to load an ad " +
@@ -63,11 +64,17 @@ public class AdmobUnitReward : AdmobUnitBase
     {
         if (IsReady)
         {
-            rewardedAd.Show((Reward reward) =>
+            var ad = rewardedAd;
+            bool completed = false;
+            void Complete(Reward reward)
             {
-                Debug.Log("Reward ad completed successfully.");
-                onReward?.Invoke(reward);
-            });
+                if (completed) return;
+                completed = true;
+                if (this) onReward?.Invoke(reward);
+            }
+            ad.OnAdFullScreenContentClosed += () => Complete(null);
+            ad.OnAdFullScreenContentFailed += _ => Complete(null);
+            ad.Show(Complete);
         }
         else
         {
@@ -104,14 +111,14 @@ public class AdmobUnitReward : AdmobUnitBase
         ad.OnAdFullScreenContentClosed += () =>
         {
             Debug.Log("Rewarded ad full screen content closed.");
-            LoadRewardAd();
+            if (this) LoadRewardAd();
         };
         // Raised when the ad failed to open full screen content.
         ad.OnAdFullScreenContentFailed += (AdError error) =>
         {
             Debug.LogError("Rewarded ad failed to open full screen content " +
                            "with error : " + error);
-            LoadRewardAd();
+            if (this) LoadRewardAd();
         };
     }
 }

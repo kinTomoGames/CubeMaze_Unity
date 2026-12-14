@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Data;
 using UnityEngine;
 
@@ -27,7 +27,7 @@ namespace Ranking
 
             rankingRewardDialogDelegate = eventDelegate;
 
-            if (contentList == null)
+            if (contentList == null && mazeRankingRewardList != null)
             {
                 // リストが0の場合場合
                 // 報酬リストを追加する
@@ -35,7 +35,7 @@ namespace Ranking
 
                 foreach (var reward in mazeRankingRewardList)
                 {
-                    AddScrollContent(reward);
+                    if (reward?.item_info != null) AddScrollContent(reward);
                 }
             }
         }

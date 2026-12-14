@@ -432,9 +432,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9072980}
-    - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 9072979}
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
@@ -462,6 +459,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dab236eaba079a4458ed73fcf5d48de1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  menuScrollContentTransform: {fileID: 1427360706}
+  menuContentViewObject: {fileID: 6690408250626537422, guid: bc1d0aeba809e3840ae9a4df10a381bb, type: 3}
+  loadingView: {fileID: 1951960233}
+  overViewAnimationHander: {fileID: 573614137}
+  overView: {fileID: 573614136}
+  menuDetailDialogBackground: {fileID: 1281116544}
+  menuDetailDialog: {fileID: 312468329}
+  banner: {fileID: 712293957}
+  completeAccountDeleteDialogBackground: {fileID: 298945416}
+  completeAccountDeleteDialog: {fileID: 767345033}
+  errorDialogBackground: {fileID: 10402623}
+  errorDialog: {fileID: 10402622}
 --- !u!114 &9072979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,32 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 9072978}
-  model: {fileID: 9072980}
-  menuScrollContentTransform: {fileID: 1427360706}
-  menuContentViewObject: {fileID: 6690408250626537422, guid: bc1d0aeba809e3840ae9a4df10a381bb, type: 3}
-  loadingView: {fileID: 1951960233}
-  overViewAnimationHander: {fileID: 573614137}
-  overView: {fileID: 573614136}
   headerPresenter: {fileID: 307325488}
-  menuDetailDialogBackground: {fileID: 1281116544}
-  menuDetailDialog: {fileID: 312468329}
-  banner: {fileID: 712293957}
-  completeAccountDeleteDialogBackground: {fileID: 298945416}
-  completeAccountDeleteDialog: {fileID: 767345033}
-  errorDialogBackground: {fileID: 10402623}
-  errorDialog: {fileID: 10402622}
---- !u!114 &9072980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9072977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b90cb9ed3e09a5449abe77c94b66586f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &10402620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1221,7 +1205,7 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+    - target: {fileID: 1598866692687974067, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
       propertyPath: banner
       value: 
       objectReference: {fileID: 712293957}

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System;
@@ -15,33 +15,15 @@ public class StartCountDownTimer : MonoBehaviour
     [SerializeField] private float fallSpeed = 500f;
 
     // カウントダウン終了後のコールバック（必要に応じて）
-    private Action onCountDownEnd;
-
-    private Action onCallback;
-
-    /// <summary>
-    /// スタートカウントダウン開始
-    /// </summary>
-    /// <param name="endCallback">終了用のコールバック関数</param>
-    public void OnStartCoundDown(Action endCallback)
+    public void StartCountdown(Action endCallback)
     {
-        onCallback = endCallback;
-        onCountDownEnd = OnEnd;
-
         countDownText.gameObject.SetActive(true);
 
         // カウントダウンを開始
-        StartCoroutine(CountdownCoroutine());
+        StartCoroutine(CountdownCoroutine(endCallback));
     }
 
-    private void OnEnd()
-    {
-        countDownText.gameObject.SetActive(false);
-
-        onCallback?.Invoke();
-    }
-
-    private IEnumerator CountdownCoroutine()
+    private IEnumerator CountdownCoroutine(Action endCallback)
     {
         // ゲーム開始時、1秒待機
         yield return new WaitForSeconds(1f);
@@ -69,7 +51,8 @@ public class StartCountDownTimer : MonoBehaviour
         countDownText.text = "";
 
         // カウントダウン終了後の処理
-        onCountDownEnd?.Invoke();
+        countDownText.gameObject.SetActive(false);
+        endCallback?.Invoke();
     }
 
     private IEnumerator PlayDropAnimation()

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -8,29 +8,31 @@ namespace Api
 {
     public class RankingApiClient
     {
-        private static Action<bool> updateRankingCallback;
+        public const int PageSize = 100;
 
-        private static Action<bool, List<PlayerLeaderboardEntry>> getRankingCallback;
-
-        /// <summary>
-        /// ランキング更新
-        /// </summary>
-        /// <param name="terrain">迷路地形</param>
-        /// <param name="mazeLeval">迷路レベル</param>
-        /// <param name="clearTimerMinutes">分</param>
-        /// <param name="clearTimerSeconds">秒</param>
-        /// <param name="clearTimerMilliseconds">ミリ秒</param>
-        public static void UpdateRanking(MazeTerrain terrain, int mazeLeval, int clearTimerMinutes, int clearTimerSeconds, int clearTimerMilliseconds, Action<bool> callback)
+        public static void ReadProfile(string id, Action<int, string> done)
         {
-            updateRankingCallback = callback;
+            PlayFabClientAPI.GetUserData(new GetUserDataRequest
+            {
+                PlayFabId = id,
+                Keys = new List<string> { "Level", "UseCharacter" }
+            }, result =>
+            {
+                int level = 0;
+                string character = "";
+                var data = result?.Data;
+                if (data != null && data.TryGetValue("Level", out var value))
+                    int.TryParse(value?.Value, out level);
+                if (data != null && data.TryGetValue("UseCharacter", out var name))
+                    character = name?.Value ?? "";
+                done(level, character);
+            }, _ => done(1, ""));
+        }
 
-            // ランキング名を取得する
-            var rankingName = GetRankingName(terrain, mazeLeval);
-
-            // 昇順にするためタイムではなく一旦スコアにしてランキングを送信するため計算
-            int score = GetScoreFromTimer(clearTimerMinutes, clearTimerSeconds, clearTimerMilliseconds);
-
-            // リクエストパラメータを作成
+        public static void UpdateRanking(MazeTerrain terrain, int mazeLevel, ClearTime time, Action<bool> callback)
+        {
+            var rankingName = GetRankingName(terrain, mazeLevel);
+            int score = time.Score;
             var request = new UpdatePlayerStatisticsRequest
             {
                 Statistics = new List<StatisticUpdate>
@@ -44,32 +46,14 @@ namespace Api
             };
 
             // ランキングAPIリクエスト
-            PlayFabClientAPI.UpdatePlayerStatistics(request, OnSuccessUpdateRanking, OnErrorUpdateRanking);
+            PlayFabClientAPI.UpdatePlayerStatistics(request, _ => callback(true), _ => callback(false));
         }
 
-        /// <summary>
-        /// ランキング更新API成功時
-        /// </summary>
-        /// <param name="result"></param>
-        private static void OnSuccessUpdateRanking(UpdatePlayerStatisticsResult result)
-        {
-            updateRankingCallback.Invoke(true);
-        }
-
-        /// <summary>
-        /// ランキング更新APIエラー時
-        /// </summary>
-        /// <param name="error"></param>
-        private static void OnErrorUpdateRanking(PlayFabError error)
-        {
-            updateRankingCallback.Invoke(false);
-        }
-
-        public static void GetMyRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<bool, int, string, int> callback)
+        public static void GetMyRanking(MazeTerrain terrain, int mazeLevel, int startPosition, int maxResultCount, Action<bool, int, string, int> callback)
         {
             var playerName = InternalData.GetPlayerName();
 
-            GetRanking(terrain, mazeLeval, startPosition, maxResultCount, (isSuccess, dataList) =>
+            GetRanking(terrain, mazeLevel, startPosition, maxResultCount, (isSuccess, dataList) =>
             {
                 if (!isSuccess)
                 {
@@ -99,13 +83,12 @@ namespace Api
         /// ランキングを取得する
         /// </summary>
         /// <param name="terrain"></param>
-        /// <param name="mazeLeval"></param>
-        public static void GetRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<bool, List<PlayerLeaderboardEntry>> callback)
+        /// <param name="mazeLevel"></param>
+        public static void GetRanking(MazeTerrain terrain, int mazeLevel, int startPosition, int maxResultCount, Action<bool, List<PlayerLeaderboardEntry>> callback)
         {
-            getRankingCallback = callback;
 
             // ランキング名を取得
-            var rankingName = GetRankingName(terrain, mazeLeval);
+            var rankingName = GetRankingName(terrain, mazeLevel);
 
             // リクエストパラメータを
             var request = new GetLeaderboardRequest
@@ -119,58 +102,20 @@ namespace Api
             };
 
             // ランキング取得リクエスト
-            PlayFabClientAPI.GetLeaderboard(request, OnSuccessGetRanking, OnErrorGetRanking);
+            PlayFabClientAPI.GetLeaderboard(request,
+                result => callback(result?.Leaderboard != null && !result.Leaderboard.Exists(row => string.IsNullOrEmpty(row?.PlayFabId)), result?.Leaderboard),
+                _ => callback(false, null));
         }
 
-        /// <summary>
-        /// ランキング取得API成功時
-        /// </summary>
-        /// <param name="result"></param>
-        private static void OnSuccessGetRanking(GetLeaderboardResult result)
-        {
-            getRankingCallback.Invoke(true, result.Leaderboard);
-        }
-
-        /// <summary>
-        /// ランキング取得APIエラー時
-        /// </summary>
-        /// <param name="error"></param>
-        private static void OnErrorGetRanking(PlayFabError error)
-        {
-            getRankingCallback.Invoke(false, new List<PlayerLeaderboardEntry>());
-        }
-
-        /// <summary>
-        /// ランキング名を取得
-        /// </summary>
-        /// <param name="terrain"></param>
-        /// <param name="mazeLeval"></param>
-        /// <returns></returns>
-        private static string GetRankingName(MazeTerrain terrain, int mazeLeval)
+        private static string GetRankingName(MazeTerrain terrain, int mazeLevel)
         {
             if (terrain == MazeTerrain.Season)
             {
                 // シーズンの場合
-                return string.Format("{0}_{1}", terrain.ToString(), mazeLeval);
+                return string.Format("{0}_{1}", terrain.ToString(), mazeLevel);
             }
-            return string.Format("{0}_Level{1}", terrain.ToString(), mazeLeval);
+            return string.Format("{0}_Level{1}", terrain.ToString(), mazeLevel);
         }
 
-
-        /// <summary>
-        /// タイマータイムからスコアを計算
-        /// </summary>
-        /// <param name="clearTimerMinutes"></param>
-        /// <param name="clearTimerSeconds"></param>
-        /// <param name="clearTimerMilliseconds"></param>
-        /// <returns></returns>
-        private static int GetScoreFromTimer(int clearTimerMinutes, int clearTimerSeconds, int clearTimerMilliseconds)
-        {
-            // 一旦stringでスコアをフォーマット
-            string scoreString = string.Format("{0}{1:D2}{2:D2}", clearTimerMinutes, clearTimerSeconds, clearTimerMilliseconds);
-
-            // 昇順のため、スコアに-1にして返却
-            return int.Parse(scoreString) * (-1);
-        }
     }
 }

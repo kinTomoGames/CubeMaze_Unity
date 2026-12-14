@@ -3084,7 +3084,7 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+    - target: {fileID: 1598866692687974067, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
       propertyPath: banner
       value: 
       objectReference: {fileID: 351782517}
@@ -4889,19 +4889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 3418304924122951278}
-  overViewAnimationHander: {fileID: 1767556106}
-  overView: {fileID: 145371847}
-  loadingView: {fileID: 1690990800}
-  mazeSelectInfoDialog: {fileID: 497554701}
-  mazeSelectNotOpenDialog: {fileID: 226756951}
-  mazeSelectInfoDialogGameObject: {fileID: 1488462547}
   headerPresenter: {fileID: 1471363073}
-  banner: {fileID: 351782517}
-  adMobRewardDialogBackground: {fileID: 865547727}
-  adMobRewardDialog: {fileID: 286713277}
-  admobUnitReward: {fileID: 803060992}
-  errorDialogBackground: {fileID: 1820410594}
-  errorDialog: {fileID: 1820410593}
 --- !u!114 &3418304924122951278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4918,6 +4906,18 @@ MonoBehaviour:
   scrollSnap: {fileID: 1620591906}
   levelSelectGridView: {fileID: 617288645}
   levelSelectChildView: {fileID: 1664704098750297720, guid: f02dd02f5ea3ccb4289dadf7d8819579, type: 3}
+  overViewAnimationHander: {fileID: 1767556106}
+  overView: {fileID: 145371847}
+  loadingView: {fileID: 1690990800}
+  mazeSelectInfoDialog: {fileID: 497554701}
+  mazeSelectNotOpenDialog: {fileID: 226756951}
+  mazeSelectInfoDialogGameObject: {fileID: 1488462547}
+  banner: {fileID: 351782517}
+  adMobRewardDialogBackground: {fileID: 865547727}
+  adMobRewardDialog: {fileID: 286713277}
+  admobUnitReward: {fileID: 803060992}
+  errorDialogBackground: {fileID: 1820410594}
+  errorDialog: {fileID: 1820410593}
 --- !u!1001 &5280711571871426184
 PrefabInstance:
   m_ObjectHideFlags: 0

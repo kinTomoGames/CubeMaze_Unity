@@ -1,4 +1,4 @@
-﻿
+
 
 using System.Collections.Generic;
 using Data;
@@ -46,7 +46,7 @@ namespace MazeSelect
         private int dataIndex = -1;
         private List<MazeRankingReward> mazeRankingRewards;
 
-        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, int inSeasonNumber, List<MazeRankingReward> mazeRankingRewards)
+        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, bool consumes, List<MazeRankingReward> mazeRankingRewards)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
@@ -62,7 +62,7 @@ namespace MazeSelect
 
             this.mapFullScreenMaxCountText.text = string.Format("マップ拡大上限回数 {0}", fullScreenMaxCount.ToString());
 
-            string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), mazeLevel);
+            string mazeImagePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), mazeLevel);
 
             if (isSeason)
             {
@@ -70,7 +70,7 @@ namespace MazeSelect
                 mazeLevelTextArea.SetActive(false);
                 seasonStaminaConsumingTextArea.SetActive(true);
                 // シーズン中の迷路の場合、消費数を1とする
-                seasonStaminaConsumingText.text = inSeasonNumber == mazeLevel ? "1" : "0";
+                seasonStaminaConsumingText.text = consumes ? "1" : "0";
             }
             else
             {
@@ -80,7 +80,7 @@ namespace MazeSelect
                 this.levelText.text = string.Format("Lv. {0}", mazeLevel.ToString());
             }
 
-            this.mazeImage.sprite = Resources.Load<Sprite>(mazeIamgePath);
+            this.mazeImage.sprite = Resources.Load<Sprite>(mazeImagePath);
 
             this.dialogDelegate = dialogDelegate;
             this.mazeTerrain = terrain;

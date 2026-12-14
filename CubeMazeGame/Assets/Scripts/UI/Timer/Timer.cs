@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class Timer : MonoBehaviour
@@ -53,15 +53,12 @@ public class Timer : MonoBehaviour
         // 現在の経過時間を計算
         float elapsedTime = (isRunning ? Time.realtimeSinceStartup : pausedTime) - startTime;
 
-        // 分、秒、ミリ秒を計算
-        int minutes = Mathf.FloorToInt(elapsedTime / 60f); // 分
-        int seconds = Mathf.FloorToInt(elapsedTime % 60f); // 秒
-        int milliseconds = Mathf.FloorToInt((elapsedTime * 100f) % 100f); // ミリ秒
-
-        // フォーマットして表示
-        timerTextMilliseconds.text = milliseconds.ToString("00");
-        timerTextSeconds.text = seconds.ToString("00");
-        timerTextMinutes.text = minutes.ToString("00");
+        var time = new ClearTime(Mathf.FloorToInt(elapsedTime / 60f),
+            Mathf.FloorToInt(elapsedTime % 60f), Mathf.FloorToInt(elapsedTime * 100f % 100f));
+        if (time.Centiseconds != Current.Centiseconds) timerTextMilliseconds.text = time.Centiseconds.ToString("D2");
+        if (time.Seconds != Current.Seconds) timerTextSeconds.text = time.Seconds.ToString("D2");
+        if (time.Minutes != Current.Minutes) timerTextMinutes.text = time.Minutes.ToString("D2");
+        Current = time;
     }
 
     /// <summary>
@@ -93,6 +90,7 @@ public class Timer : MonoBehaviour
     /// </summary>
     public void ResetTimer()
     {
+        Current = default;
         startTime = Time.realtimeSinceStartup;
         pausedTime = 0.0f;
         isRunning = false;
@@ -103,12 +101,5 @@ public class Timer : MonoBehaviour
         timerTextMinutes.text = "00";
     }
 
-    /// <summary>
-    /// タイムを取得する
-    /// </summary>
-    /// <returns></returns>
-    public string[] GetTime()
-    {
-        return new string[] { timerTextMinutes.text, timerTextSeconds.text, timerTextMilliseconds.text };
-    }
+    public ClearTime Current { get; private set; }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -8,7 +8,7 @@ namespace Menu
 {
     public class PlayBgmSettingApi
     {
-        private const string PLAY_BGM_SETtING_KEY = "IsBgmPlay";
+        private const string PLAY_BGM_SETTING_KEY = "IsBgmPlay";
 
         /// <summary>
         /// BGM再生の設定保存
@@ -20,7 +20,7 @@ namespace Menu
             {
                 Data = new Dictionary<string, string>
             {
-                { PLAY_BGM_SETtING_KEY, isPlayBgm.ToString() }
+                { PLAY_BGM_SETTING_KEY, isPlayBgm.ToString() }
                 },
                 Permission = UserDataPermission.Private
             };
@@ -33,7 +33,6 @@ namespace Menu
             }, error =>
             {
                 // エラー時
-                Debug.LogError("Failed SavePlayBgmSetting statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });
         }

@@ -14,44 +14,24 @@ namespace Title
 
         public void Apply(LoginResult result)
         {
-#if UNITY_EDITOR
-            dataStore.SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
-            dataStore.SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
-#elif UNITY_ANDROID
-            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidBannerUnitId", out string androidBannerUnitId))
-            {
-                dataStore.SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/6300978111" : androidBannerUnitId);
-            }
-            else
-            {
-                dataStore.SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
-            }
-            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidRewardUnitId", out string androidRewardUnitId))
-            {
-                dataStore.SaveAdMobRewardId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/5224354917" : androidRewardUnitId);
-            }
-            else
-            {
-                dataStore.SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
-            }
+#if UNITY_EDITOR || UNITY_ANDROID
+            ApplyUnits(result, "Android", "6300978111", "5224354917");
 #elif UNITY_IPHONE
-            if (result.InfoResultPayload.TitleData.TryGetValue("iOSBannerUnitId", out string iOSBannerUnitId))
-            {
-                dataStore.SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/2934735716" : iOSBannerUnitId);
-            }
-            else
-            {
-                dataStore.SaveAdMobBannerId("ca-app-pub-3940256099942544/2934735716");
-            }
-            if (result.InfoResultPayload.TitleData.TryGetValue("iOSRewardUnitId", out string iOSRewardUnitId))
-            {
-                dataStore.SaveAdMobRewardId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/1712485313" : iOSRewardUnitId);
-            }
-            else
-            {
-                dataStore.SaveAdMobRewardId("ca-app-pub-3940256099942544/1712485313");
-            }
+            ApplyUnits(result, "iOS", "2934735716", "1712485313");
 #endif
+        }
+
+        private void ApplyUnits(LoginResult result, string platform, string banner, string reward)
+        {
+            string Unit(string type, string fallback)
+            {
+                if (!Application.isEditor && !Debug.isDebugBuild &&
+                    result.InfoResultPayload.TitleData.TryGetValue(platform + type + "UnitId", out string id))
+                    return id;
+                return "ca-app-pub-3940256099942544/" + fallback;
+            }
+            dataStore.SaveAdMobBannerId(Unit("Banner", banner));
+            dataStore.SaveAdMobRewardId(Unit("Reward", reward));
         }
     }
 }

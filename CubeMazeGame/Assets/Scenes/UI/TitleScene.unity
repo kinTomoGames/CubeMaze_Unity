@@ -428,9 +428,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1413918818}
-    - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1413918820}
   m_SourcePrefab: {fileID: 100100000, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
 --- !u!224 &108464512 stripped
 RectTransform:
@@ -1694,6 +1691,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startButton: {fileID: 12184205}
   checkImageAnimator: {fileID: 1559387676}
+  dialog: {fileID: 133498580}
+  accountCreateDialog: {fileID: 1401590687}
+  loadingView: {fileID: 97895001}
+  errorDialogBackground: {fileID: 8038615407496425509}
+  errorDialog: {fileID: 1721730311}
 --- !u!114 &1413918819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1707,24 +1709,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   titleView: {fileID: 1413918818}
-  titleModel: {fileID: 1413918820}
-  dialog: {fileID: 133498580}
-  accountCreateDialog: {fileID: 1401590687}
-  loadingScreen: {fileID: 97895001}
-  errorDialogBackground: {fileID: 8038615407496425509}
-  errorDialog: {fileID: 1721730311}
---- !u!114 &1413918820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1413918814}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f36aca65b75da64d80862907a4c155f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1550863090
 GameObject:
   m_ObjectHideFlags: 0

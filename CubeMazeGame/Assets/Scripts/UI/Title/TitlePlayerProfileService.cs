@@ -70,14 +70,12 @@ namespace Title
         private void OnErrorSetPlayerName(PlayFabError error, UnityAction<bool> callback)
         {
             Debug.LogError("Error SetPlayerName Statas Code:" + error.Error);
-            Debug.LogError("Error SetPlayerName:" + error.GenerateErrorReport());
             callback?.Invoke(false);
         }
 
         private void OnErrorSetDisplayPlayerName(PlayFabError error, UnityAction<bool> callback)
         {
             Debug.LogError("Error SetDisplayPlayerName Statas Code:" + error.Error);
-            Debug.LogError("Error SetDisplayPlayerName:" + error.GenerateErrorReport());
             callback?.Invoke(false);
         }
 

@@ -1839,9 +1839,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 699455706}
-    - targetCorrespondingSourceObject: {fileID: 1395373203958030348, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 699455708}
   m_SourcePrefab: {fileID: 100100000, guid: 733c241e0baa5674ca75cab78369c4e8, type: 3}
 --- !u!224 &699455702 stripped
 RectTransform:
@@ -1861,16 +1858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 699455707}
-  model: {fileID: 699455708}
-  rankingScrollContentTransform: {fileID: 269054235}
-  rankingContentViewObject: {fileID: 5260719265719373969, guid: bd09be00fa5dc994db0bed128d7885ad, type: 3}
-  loadingView: {fileID: 2118601008}
-  overView: {fileID: 1379581417}
   headerPresenter: {fileID: 1595318321}
-  rankingRewardDialogBackground: {fileID: 17535080}
-  rankingRewardDialog: {fileID: 590384979}
-  errorDialogBackground: {fileID: 1295006478}
-  errorDialog: {fileID: 1295006477}
 --- !u!114 &699455707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1887,18 +1875,14 @@ MonoBehaviour:
   myRankingText: {fileID: 644919310}
   myRankingTimeText: {fileID: 1163523029}
   rankingRewardButton: {fileID: 1947000573}
---- !u!114 &699455708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 256330584}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5c6554bd6d04c24e9d2c01414ddff21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  rankingScrollContentTransform: {fileID: 269054235}
+  rankingContentViewObject: {fileID: 5260719265719373969, guid: bd09be00fa5dc994db0bed128d7885ad, type: 3}
+  loadingView: {fileID: 2118601008}
+  overView: {fileID: 1379581417}
+  rankingRewardDialogBackground: {fileID: 17535080}
+  rankingRewardDialog: {fileID: 590384979}
+  errorDialogBackground: {fileID: 1295006478}
+  errorDialog: {fileID: 1295006477}
 --- !u!1 &757938559
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,9 +1,15 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Home
 {
+    public abstract class HomePresenterView : CharacterScreenView
+    {
+        public abstract void Init();
+        public abstract void SetEventDelegate(IHomeEventDelegate eventDelegate);
+
+    }
+
     public class HomeView : HomePresenterView
     {
         [SerializeField]
@@ -40,7 +46,7 @@ namespace Home
                 return;
             }
             Debug.Log("迷路");
-            homeEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString());
+            homeEventDelegate.OnMazeSelect();
         }
 
         private void OnCharChangeButton()
@@ -50,7 +56,7 @@ namespace Home
                 return;
             }
             Debug.Log("キャラ変更");
-            homeEventDelegate.LoadScene(OutGameScenes.ChangeCharacterScene.ToString());
+            homeEventDelegate.OnChangeCharacter();
         }
 
         private void OnCharTrainingButton()
@@ -69,7 +75,7 @@ namespace Home
                 return;
             }
             Debug.Log("メニュー");
-            homeEventDelegate.LoadScene(OutGameScenes.MenuScene.ToString());
+            homeEventDelegate.OnMenu();
         }
     }
 }

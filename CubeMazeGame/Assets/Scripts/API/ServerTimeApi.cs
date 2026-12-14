@@ -1,7 +1,6 @@
-﻿using PlayFab.ClientModels;
+using PlayFab.ClientModels;
 using PlayFab;
 using System;
-using UnityEngine;
 
 namespace API
 {
@@ -15,7 +14,11 @@ namespace API
         {
             PlayFabClientAPI.GetTime(new GetTimeRequest(), result =>
             {
-                Debug.Log("Success GetServerNowTime");
+                if (result == null || result.Time > DateTime.MaxValue.AddHours(-9))
+                {
+                    callback(false, default, null);
+                    return;
+                }
                 // UTCでサーバー時間を取得する
                 var nowUtcTime = result.Time;
                 // JSTに変換する
@@ -24,14 +27,11 @@ namespace API
                 // 前回の時間を取得する
                 var beforeJstTime = InternalData.GetNewTime();
 
-                InternalData.SaveNewTime(nowJstTime);
-
                 callback.Invoke(true, nowJstTime, beforeJstTime);
             },
             error =>
             {
                 // エラー時
-                Debug.LogError("Failed GetServerNowTime statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false, new DateTime(), null);
             });
         }

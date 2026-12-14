@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 public interface ILongButton
@@ -12,8 +12,8 @@ public interface ILongButton
 public class LongButtonComponent : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     // インターフェースを返却するゲームオブジェクト
-    [SerializeField]
-    private GameObject gameObject = default;
+    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("gameObject")]
+    private GameObject buttonTarget = default;
 
     // ロングボタン用インターフェース
     private ILongButton longButtonInterface;
@@ -24,27 +24,27 @@ public class LongButtonComponent : MonoBehaviour, IPointerDownHandler, IPointerU
     /// <param name="go"></param>
     public void SetGameObject(GameObject go)
     {
-        gameObject = go;
+        buttonTarget = go;
 
-        longButtonInterface = gameObject.GetComponent<ILongButton>();
+        longButtonInterface = buttonTarget.GetComponent<ILongButton>();
     }
 
     void Start()
     {
-        if (gameObject == null)
+        if (buttonTarget == null)
         {
             return;
         }
-        longButtonInterface = gameObject.GetComponent<ILongButton>();
+        longButtonInterface = buttonTarget.GetComponent<ILongButton>();
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        longButtonInterface.OnLongClick(true);
+        longButtonInterface?.OnLongClick(true);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        longButtonInterface.OnLongClick(false);
+        longButtonInterface?.OnLongClick(false);
     }
 }

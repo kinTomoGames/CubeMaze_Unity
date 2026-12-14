@@ -1,10 +1,18 @@
-﻿using Data;
-using TMPro;
+using Data;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 namespace Result
 {
+    public abstract class ResultPresenterView : CharacterScreenView
+    {
+        public abstract void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord);
+        public abstract void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain);
+        public abstract void SetEventDelegate(IResultEventDelegate eventDelegate);
+
+    }
+
     public class ResultView : ResultPresenterView
     {
         [SerializeField]
@@ -65,7 +73,7 @@ namespace Result
         /// <summary>
         /// レベルと経験値をセットする
         /// </summary>
-        public void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord)
+        public override void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord)
         {
             // New Recordのフラグ設定
             newRecordImage.SetActive(isNewRecord);
@@ -77,7 +85,7 @@ namespace Result
             bestTimeText.text = bestTime;
 
             // 経験値スライダーをセット
-            var sliderValue = (float)exp / (float)maxExp;
+            var sliderValue = maxExp > 0 ? (float)exp / maxExp : 0f;
             expSlider.value = sliderValue;
 
             if (sliderValue == 0)
@@ -89,17 +97,17 @@ namespace Result
 
         private void OnHomeButton()
         {
-            resultEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString(), false);
+            resultEventDelegate.OnHome();
         }
 
         private void OnRankingButton()
         {
-            resultEventDelegate.LoadScene(OutGameScenes.RankingScene.ToString(), true);
+            resultEventDelegate.OnRanking();
         }
 
         private void OnMazeSelectButton()
         {
-            resultEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString(), false);
+            resultEventDelegate.OnMazeSelect();
         }
     }
 }

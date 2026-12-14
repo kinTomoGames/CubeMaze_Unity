@@ -1,30 +1,25 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading;
+using System;
+using System.Globalization;
 using Data;
 using UnityEngine;
-using UnityEngine.Windows;
-using static Cinemachine.DocumentationSortingAttribute;
-using static UnityEngine.InputSystem.LowLevel.InputStateHistory;
 
-public class InternalData
+public static class InternalData
 {
     //データを保存する時のKEY
-    private static readonly string KEY_CUSTOM_ID_SAVE = "KEY_CUSTOM_ID_SAVE";
-    private static readonly string KEY_PLAYFAB_ID_SAVE = "KEY_PLAYFAB_ID_SAVE";
-    private static readonly string KEY_PLAYER_NAME_SAVE = "KEY_PLAYER_NAME_SAVE";
-    private static readonly string KEY_PLAYER_LEVEL_SAVE = "KEY_PLAYER_LEVEL_SAVE";
-    private static readonly string KEY_PLAYER_EXP_SAVE = "KEY_PLAYER_EXP_SAVE";
-    private static readonly string KEY_USE_CHARACTER_SAVE = "KEY_USE_CHARACTER_SAVE";
-    private static readonly string KEY_CLEAR_LEVEL_SAVE = "KEY_{0}_CLEAR_LEVEL_SAVE";
-    private static readonly string KEY_NEW_TIME_SAVE = "KEY_NEW_TIME_SAVE";
-    private static readonly string KEY_SEASON_STAMINA_SAVE = "KEY_SEASON_STAMINA_SAVE";
-    private static readonly string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
-    private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
-    private static readonly string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
-    private static readonly string KEY_ADMOB_REWARD_ID_SAVE = "KEY_ADMOB_REWARD_ID_SAVE";
-    private static readonly string KEY_CLEAR_LEVEL_COUNT_SAVE = "KEY_{0}_{1}_CLEAR_LEVEL_COUNT_SAVE";
+    private const string KEY_CUSTOM_ID_SAVE = "KEY_CUSTOM_ID_SAVE";
+    private const string KEY_PLAYFAB_ID_SAVE = "KEY_PLAYFAB_ID_SAVE";
+    private const string KEY_PLAYER_NAME_SAVE = "KEY_PLAYER_NAME_SAVE";
+    private const string KEY_PLAYER_LEVEL_SAVE = "KEY_PLAYER_LEVEL_SAVE";
+    private const string KEY_PLAYER_EXP_SAVE = "KEY_PLAYER_EXP_SAVE";
+    private const string KEY_USE_CHARACTER_SAVE = "KEY_USE_CHARACTER_SAVE";
+    private const string KEY_CLEAR_LEVEL_SAVE = "KEY_{0}_CLEAR_LEVEL_SAVE";
+    private const string KEY_NEW_TIME_SAVE = "KEY_NEW_TIME_SAVE";
+    private const string KEY_SEASON_STAMINA_SAVE = "KEY_SEASON_STAMINA_SAVE";
+    private const string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
+    private const string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
+    private const string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
+    private const string KEY_ADMOB_REWARD_ID_SAVE = "KEY_ADMOB_REWARD_ID_SAVE";
+    private const string KEY_CLEAR_LEVEL_COUNT_SAVE = "KEY_{0}_{1}_CLEAR_LEVEL_COUNT_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -158,39 +153,20 @@ public class InternalData
     /// 最新の時間を取得
     /// </summary>
     /// <returns></returns>
-    public static DateTime? GetNewTime()
+    public static DateTime? GetNewTime() => ParseSavedTime(PlayerPrefs.GetString(KEY_NEW_TIME_SAVE));
+
+    public static DateTime? ParseSavedTime(string value)
     {
-        var newTime = PlayerPrefs.GetString(KEY_NEW_TIME_SAVE, "None");
-
-        if (newTime == "None")
-        {
-            return null;
-        }
-        // "."で分割
-        string[] newTimes = newTime.Split('.');
-
-        int year = int.Parse(newTimes[0]);
-        int month = int.Parse(newTimes[1]);
-        int day = int.Parse(newTimes[2]);
-        int hour = int.Parse(newTimes[3]);
-        int minute = int.Parse(newTimes[4]);
-        int second = int.Parse(newTimes[5]);
-
-        return new DateTime(year, month, day, hour, minute, second);
+        return DateTime.TryParseExact(value, "yyyy.M.d.H.m.s",
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out var time) ? time : (DateTime?)null;
     }
 
     /// <summary>
     /// 最新時間を保存
     /// </summary>
-    /// <param name="year"></param>
-    /// <param name="month"></param>
-    /// <param name="day"></param>
-    /// <param name="hour"></param>
-    /// <param name="minute"></param>
-    /// <param name="second"></param>
     public static void SaveNewTime(DateTime time)
     {
-        string newTime = string.Format("{0}.{1}.{2}.{3}.{4}.{5}", time.Year, time.Month, time.Day, time.Hour, time.Minute, time.Second);
+        string newTime = time.ToString("yyyy.M.d.H.m.s", CultureInfo.InvariantCulture);
         PlayerPrefs.SetString(KEY_NEW_TIME_SAVE, newTime);
     }
 

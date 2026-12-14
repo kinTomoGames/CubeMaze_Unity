@@ -1,4 +1,4 @@
-﻿using Data;
+using Data;
 using TMPro;
 using UnityEngine;
 
@@ -23,7 +23,7 @@ namespace Ranking
             // 報酬一覧コンテンツを追加
             foreach (var itemInfo in mazeRankingReward.item_info)
             {
-                AddScrollContent(itemInfo);
+                if (itemInfo?.item_id != null) AddScrollContent(itemInfo);
             }
         }
 
