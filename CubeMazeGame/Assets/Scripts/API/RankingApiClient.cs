@@ -104,7 +104,13 @@ namespace Api
             // ランキング取得リクエスト
             PlayFabClientAPI.GetLeaderboard(request,
                 result => callback(result?.Leaderboard != null && !result.Leaderboard.Exists(row => string.IsNullOrEmpty(row?.PlayFabId)), result?.Leaderboard),
-                _ => callback(false, null));
+                error =>
+                {
+                    // 新規コースは最初の記録が登録されるまで統計が存在しない場合がある。
+                    bool empty = terrain == MazeTerrain.AsterRelay &&
+                        (error.Error == PlayFabErrorCode.StatisticNotFound || error.Error == PlayFabErrorCode.LeaderboardNotFound);
+                    callback(empty, empty ? new List<PlayerLeaderboardEntry>() : null);
+                });
         }
 
         private static string GetRankingName(MazeTerrain terrain, int mazeLevel)

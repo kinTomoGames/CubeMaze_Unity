@@ -10,6 +10,9 @@ namespace Result
         public abstract void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord);
         public abstract void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain);
         public abstract void SetEventDelegate(IResultEventDelegate eventDelegate);
+#if UNITY_EDITOR
+        public abstract void ShowPreview();
+#endif
 
     }
 
@@ -52,6 +55,18 @@ namespace Result
         private Button rankingButton;
 
         private IResultEventDelegate resultEventDelegate;
+
+#if UNITY_EDITOR
+        public override void ShowPreview()
+        {
+            newRecordImage.SetActive(false);
+            bestTimeText.text = "--:--.--";
+            levelText.text = "Preview";
+            expText.text = expPlusText.text = "";
+            expSlider.value = 0;
+            homeButton.interactable = mazeSelectButton.interactable = rankingButton.interactable = false;
+        }
+#endif
 
         public override void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain)
         {

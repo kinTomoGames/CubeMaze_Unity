@@ -27,10 +27,19 @@ namespace Result
         void Start()
         {
             view.Begin();
-            ResultProcess();
             ViewInit();
             view.BindAnimation(this);
             view.SetCharacter(model.Character, right: true);
+#if UNITY_EDITOR
+            if (!SceneLoader.Instance && model.GetMazeTerrain() == Data.MazeTerrain.AsterRelay)
+            {
+                // シーン単体再生では未ログインのため、記録の送信や経験値の保存を行わない。
+                view.ShowPreview();
+                FinishLoadingView();
+                return;
+            }
+#endif
+            ResultProcess();
             PlayOutGameBgm();
         }
 

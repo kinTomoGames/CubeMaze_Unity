@@ -12,6 +12,9 @@ public abstract class AdmobUnitBase : MonoBehaviour
 
     private IEnumerator Start()
     {
+#if UNITY_EDITOR
+        if (!AdmobManager.Instance) yield break;
+#endif
         while (AdmobManager.Instance.IsReady == false)
         {
             yield return null;

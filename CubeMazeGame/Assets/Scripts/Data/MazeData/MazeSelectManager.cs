@@ -44,6 +44,8 @@ namespace Data
                     return "グラス";
                 case MazeTerrain.Season:
                     return string.Format("シーズン {0}", levelIndex);
+                case MazeTerrain.AsterRelay:
+                    return "Aster Relay";
                 default:
                     return "";
             }

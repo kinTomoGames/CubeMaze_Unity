@@ -7,11 +7,38 @@ using PlayFab.ClientModels;
 
 public static class MazeDataManager
 {
+    public const string AsterRelayScene = "AsterRelay_Stage_1";
+
+    // 選択画面とログイン時のクリア回数復元で同じステージ一覧を使用する。
+    public static List<MazeDataForJson> ReadStages(Dictionary<string, string> titleData)
+    {
+        var stages = TitleJson.Read<MazeDataForJsonList>(titleData, "MazeData")?.MazeData;
+        if (stages == null || stages.Count == 0) return stages;
+
+        string terrain = MazeRules.Name(MazeTerrain.AsterRelay);
+        if (stages.Exists(s => s?.scene_name == AsterRelayScene ||
+            (s?.terrain == terrain && s.level_number == 1))) return stages;
+
+        // 配信開始までは同じ8×8のスカイ Lv.1の報酬とマップ拡大回数を利用する。
+        var sky = stages.Find(s => s?.terrain == MazeRules.Name(MazeTerrain.Sky) && s.level_number == 1);
+        stages.Add(new MazeDataForJson
+        {
+            id = AsterRelayScene,
+            terrain = terrain,
+            level_number = 1,
+            scene_name = AsterRelayScene,
+            exp = sky?.exp ?? 0,
+            full_screen_max_count = sky?.full_screen_max_count ?? 1,
+            open_condition = string.Empty
+        });
+        return stages;
+    }
+
     public static void LoadData(Action<bool, List<MazeData>, int> callback)
     {
         PlayFabClientAPI.GetTitleData(new GetTitleDataRequest(), result =>
         {
-            var stages = TitleJson.Read<MazeDataForJsonList>(result?.Data, "MazeData")?.MazeData;
+            var stages = ReadStages(result?.Data);
             var seasons = TitleJson.Read<SeasonDataList>(result?.Data, "Season");
             if (stages == null || seasons?.SeasonData == null)
             {

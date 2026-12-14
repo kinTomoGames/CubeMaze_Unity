@@ -28,13 +28,10 @@ namespace Title
 
         public void SaveMazeClearCount(Dictionary<string, string> titleData, Dictionary<string, UserDataRecord> userData)
         {
-            var mazeDataList = TitleJson.Read<MazeDataForJsonList>(titleData, "MazeData");
-            if (mazeDataList == null || mazeDataList.MazeData == null)
-            {
-                return;
-            }
+            var stages = MazeDataManager.ReadStages(titleData);
+            if (stages == null) return;
 
-            foreach (var mazeData in mazeDataList.MazeData)
+            foreach (var mazeData in stages)
             {
                 if (!MazeRules.TryTerrain(mazeData?.terrain, out var terrain)) continue;
                 var level = mazeData.level_number;

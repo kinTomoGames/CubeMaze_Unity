@@ -112,6 +112,18 @@ public class InGameManager : MonoBehaviour
 
     void Start()
     {
+#if UNITY_EDITOR
+        // タイトルを通さず新コースを直接再生した場合も、同じゴール判定を使う。
+        if (!SceneLoader.Instance && gameObject.scene.name == MazeDataManager.AsterRelayScene)
+        {
+            InGameDataTransfer.mazeTerrain = Data.MazeTerrain.AsterRelay;
+            InGameDataTransfer.mazeLevel = 1;
+            InGameDataTransfer.mazeExp = 0;
+            InGameDataTransfer.fullScreenMaxCount = 1;
+            InGameDataTransfer.mazeRankingRewards = null;
+            InGameDataTransfer.useCharacter = InternalData.GetUseCharacterName();
+        }
+#endif
         startCountDownTimer.StartCountdown(OnEndStartCountDownTimer);
 
         fullScreenMaxCount = InGameDataTransfer.fullScreenMaxCount;
@@ -203,6 +215,13 @@ public class InGameManager : MonoBehaviour
     {
         InGameDataTransfer.clearTime = timer.Current;
 
+#if UNITY_EDITOR
+        if (!SceneLoader.Instance && gameObject.scene.name == MazeDataManager.AsterRelayScene)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(OutGameScenes.ResultScene.ToString());
+            return;
+        }
+#endif
         // シーン移動
         SceneLoader.Instance.LoadSceneAsync(OutGameScenes.ResultScene.ToString());
     }

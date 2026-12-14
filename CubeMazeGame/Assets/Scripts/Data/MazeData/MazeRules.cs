@@ -5,7 +5,7 @@ namespace Data
 {
     public static class MazeRules
     {
-        private static readonly string[] Names = { "Red_Brick", "White_Brick", "Sky", "Grass", "Season" };
+        private static readonly string[] Names = { "Red_Brick", "White_Brick", "Sky", "Grass", "Season", "AsterRelay" };
         public static string Name(MazeTerrain terrain) => Names[(int)terrain];
 
         public static bool TryTerrain(string name, out MazeTerrain terrain)

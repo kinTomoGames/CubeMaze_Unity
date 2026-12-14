@@ -16,7 +16,8 @@ namespace Data
         Grass,
 
         // シーズン系
-        Season
+        Season,
+        AsterRelay
     }
 
     /// <summary>
