@@ -7,6 +7,7 @@ Unityプロジェクトは [CubeMazeGame](CubeMazeGame/) にあります。
 ## 公開履歴
 
 ・Android版を[Google Play ストア](https://play.google.com/store/apps/details?hl=ja&id=com.kintomo.CubeMazeGame)にリリース(削除済み)
+
 ・iOS版をApp Storeでリリース(削除済み)
 
 ## 遊び方と主な機能
