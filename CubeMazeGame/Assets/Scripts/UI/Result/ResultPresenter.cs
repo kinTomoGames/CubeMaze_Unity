@@ -31,7 +31,7 @@ namespace Result
             view.BindAnimation(this);
             view.SetCharacter(model.Character, right: true);
 #if UNITY_EDITOR
-            if (!SceneLoader.Instance && model.GetMazeTerrain() == Data.MazeTerrain.AsterRelay)
+            if (InGameDataTransfer.isPreview)
             {
                 // シーン単体再生では未ログインのため、記録の送信や経験値の保存を行わない。
                 view.ShowPreview();

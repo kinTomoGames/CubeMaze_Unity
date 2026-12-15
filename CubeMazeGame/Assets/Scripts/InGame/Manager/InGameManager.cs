@@ -57,6 +57,7 @@ public class InGameManager : MonoBehaviour
     public bool IsGoal {
         get { return isGoal; }
         set {
+            if (isGoal == value) return;
             isGoal = value;
 
             if (value)
@@ -110,22 +111,10 @@ public class InGameManager : MonoBehaviour
         debugObject.SetActive(false);
     }
 
+    public Transform Spawn { private get; set; }
+
     void Start()
     {
-#if UNITY_EDITOR
-        // タイトルを通さず新コースを直接再生した場合も、同じゴール判定を使う。
-        if (!SceneLoader.Instance && gameObject.scene.name == MazeDataManager.AsterRelayScene)
-        {
-            InGameDataTransfer.mazeTerrain = Data.MazeTerrain.AsterRelay;
-            InGameDataTransfer.mazeLevel = 1;
-            InGameDataTransfer.mazeExp = 0;
-            InGameDataTransfer.fullScreenMaxCount = 1;
-            InGameDataTransfer.mazeRankingRewards = null;
-            InGameDataTransfer.useCharacter = InternalData.GetUseCharacterName();
-        }
-#endif
-        startCountDownTimer.StartCountdown(OnEndStartCountDownTimer);
-
         fullScreenMaxCount = InGameDataTransfer.fullScreenMaxCount;
         fullScreenCountText.text = string.Format("{0} / {1}", fullScreenCount, fullScreenMaxCount);
 
@@ -143,7 +132,7 @@ public class InGameManager : MonoBehaviour
             fullScreenCountTextArea.SetActive(true);
         }
 
-        player = CharacterFactory.CreatePlayer(InGameDataTransfer.useCharacter);
+        player = CharacterFactory.CreatePlayer(InGameDataTransfer.useCharacter, Spawn);
         // プレイヤーにInGameManagerインスタンスを渡す
         player.SetGameManager(this);
 
@@ -158,6 +147,7 @@ public class InGameManager : MonoBehaviour
 
         // カメラ設定
         StartCoroutine(CameraInitSetting());
+        startCountDownTimer.StartCountdown(OnEndStartCountDownTimer);
     }
 
     /// <summary>
@@ -216,7 +206,7 @@ public class InGameManager : MonoBehaviour
         InGameDataTransfer.clearTime = timer.Current;
 
 #if UNITY_EDITOR
-        if (!SceneLoader.Instance && gameObject.scene.name == MazeDataManager.AsterRelayScene)
+        if (InGameDataTransfer.isPreview)
         {
             UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(OutGameScenes.ResultScene.ToString());
             return;

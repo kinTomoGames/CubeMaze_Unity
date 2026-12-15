@@ -5,7 +5,7 @@ namespace MazeSelect
 {
     public interface ILevelSelectChildComponent
     {
-        public void OnSelectLevel(int level);
+        public void OnSelectLevel(int dataIndex);
     }
 
     public class LevelSelectChildComponent : MonoBehaviour
@@ -21,12 +21,12 @@ namespace MazeSelect
 
         private ILevelSelectChildComponent mazeSelectView = default;
 
-        private int levelNumber;
+        private int dataIndex;
 
-        public void Init(ILevelSelectChildComponent mazeSelectView, int levelNumber, bool isOpen)
+        public void Init(ILevelSelectChildComponent mazeSelectView, int index, int levelNumber, bool isOpen)
         {
             this.mazeSelectView = mazeSelectView;
-            this.levelNumber = levelNumber;
+            dataIndex = index;
 
             this.text.text = levelNumber.ToString();
             lockImageObject.SetActive(!isOpen);
@@ -36,7 +36,7 @@ namespace MazeSelect
 
         private void OnClick()
         {
-            mazeSelectView.OnSelectLevel(levelNumber);
+            mazeSelectView.OnSelectLevel(dataIndex);
         }
     }
 }

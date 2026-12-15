@@ -1,5 +1,3 @@
-﻿
-
 namespace MazeSelect
 {
     public interface IAdMobRewardDialog
@@ -18,6 +16,7 @@ namespace MazeSelect
             // ダイアログ基盤の初期化
             this.Init("広告動画視聴", OnOkButton, OnCancelButton);
 
+            activeOkButton();
             this.dialogDelegate = dialogDelegate;
             this.selectSeason = selectSeason;
         }

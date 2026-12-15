@@ -30,9 +30,9 @@ namespace MazeSelect
         }
 
         public void ShowInfo(IMazeSelectInfoDialogDelegate listener, MazeTerrain terrain, string name,
-            int index, int limit, bool consumes, List<MazeRankingReward> rewards)
+            int level, int limit, bool consumes, List<MazeRankingReward> rewards)
         {
-            mazeSelectInfoDialog.Init(listener, terrain, name, index, limit, consumes, rewards);
+            mazeSelectInfoDialog.Init(listener, terrain, name, level, limit, consumes, rewards);
             mazeSelectInfoDialog.gameObject.SetActive(true);
             mazeSelectNotOpenDialog.gameObject.SetActive(false);
             mazeSelectInfoDialogGameObject.SetActive(true);
@@ -145,7 +145,7 @@ namespace MazeSelect
 
                 // 選択ボタンのコンポーネントを初期化
                 var childComponent = view.GetComponent<LevelSelectChildComponent>();
-                childComponent.Init(this, index + 1, isOpen);
+                childComponent.Init(this, index, mazeSelectEventDelegate.GetLevelNumber(index), isOpen);
             }
         }
 
@@ -153,14 +153,13 @@ namespace MazeSelect
         /// レベルを選択した場合、コールバックされる
         /// </summary>
         /// <param name="level"></param>
-        public void OnSelectLevel(int level)
+        public void OnSelectLevel(int dataIndex)
         {
             if (mazeSelectEventDelegate.IsAnimation())
             {
                 return;
             }
-            Debug.Log("OnSelectLevel: " + level);
-            mazeSelectEventDelegate.SelectMaze(level - 1);
+            mazeSelectEventDelegate.SelectMaze(dataIndex);
         }
     }
 }

@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d8b2376b6ee3fe478b0f5f74beee526, type: 3}
+  m_Name: StageCatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - terrain: 0
+    level: 1
+    legacyScene: Red_Brick_Stage_1
+    resourcePath: MazeStages/Red_Brick/01
+  - terrain: 0
+    level: 2
+    legacyScene: Red_Brick_Stage_2
+    resourcePath: MazeStages/Red_Brick/02
+  - terrain: 0
+    level: 3
+    legacyScene: Red_Brick_Stage_3
+    resourcePath: MazeStages/Red_Brick/03
+  - terrain: 0
+    level: 4
+    legacyScene: Red_Brick_Stage_4
+    resourcePath: MazeStages/Red_Brick/04
+  - terrain: 0
+    level: 5
+    legacyScene: Red_Brick_Stage_5
+    resourcePath: MazeStages/Red_Brick/05
+  - terrain: 0
+    level: 6
+    legacyScene: Red_Brick_Stage_6
+    resourcePath: MazeStages/Red_Brick/06
+  - terrain: 0
+    level: 7
+    legacyScene: Red_Brick_Stage_7
+    resourcePath: MazeStages/Red_Brick/07
+  - terrain: 0
+    level: 8
+    legacyScene: Red_Brick_Stage_8
+    resourcePath: MazeStages/Red_Brick/08
+  - terrain: 1
+    level: 1
+    legacyScene: White_Brick_Stage_1
+    resourcePath: MazeStages/White_Brick/01
+  - terrain: 1
+    level: 2
+    legacyScene: White_Brick_Stage_2
+    resourcePath: MazeStages/White_Brick/02
+  - terrain: 1
+    level: 3
+    legacyScene: White_Brick_Stage_3
+    resourcePath: MazeStages/White_Brick/03
+  - terrain: 1
+    level: 4
+    legacyScene: White_Brick_Stage_4
+    resourcePath: MazeStages/White_Brick/04
+  - terrain: 1
+    level: 5
+    legacyScene: White_Brick_Stage_5
+    resourcePath: MazeStages/White_Brick/05
+  - terrain: 1
+    level: 6
+    legacyScene: White_Brick_Stage_6
+    resourcePath: MazeStages/White_Brick/06
+  - terrain: 1
+    level: 7
+    legacyScene: White_Brick_Stage_7
+    resourcePath: MazeStages/White_Brick/07
+  - terrain: 1
+    level: 8
+    legacyScene: White_Brick_Stage_8
+    resourcePath: MazeStages/White_Brick/08
+  - terrain: 3
+    level: 1
+    legacyScene: Grass_Stage_1
+    resourcePath: MazeStages/Grass/01
+  - terrain: 3
+    level: 2
+    legacyScene: Grass_Stage_2
+    resourcePath: MazeStages/Grass/02
+  - terrain: 3
+    level: 3
+    legacyScene: Grass_Stage_3
+    resourcePath: MazeStages/Grass/03
+  - terrain: 3
+    level: 4
+    legacyScene: Grass_Stage_4
+    resourcePath: MazeStages/Grass/04
+  - terrain: 3
+    level: 5
+    legacyScene: Grass_Stage_5
+    resourcePath: MazeStages/Grass/05
+  - terrain: 3
+    level: 6
+    legacyScene: Grass_Stage_6
+    resourcePath: MazeStages/Grass/06
+  - terrain: 3
+    level: 7
+    legacyScene: Grass_Stage_7
+    resourcePath: MazeStages/Grass/07
+  - terrain: 3
+    level: 8
+    legacyScene: Grass_Stage_8
+    resourcePath: MazeStages/Grass/08
+  - terrain: 2
+    level: 1
+    legacyScene: Sky_Stage_1
+    resourcePath: MazeStages/Sky/01
+  - terrain: 2
+    level: 2
+    legacyScene: Sky_Stage_2
+    resourcePath: MazeStages/Sky/02
+  - terrain: 2
+    level: 3
+    legacyScene: Sky_Stage_3
+    resourcePath: MazeStages/Sky/03
+  - terrain: 2
+    level: 4
+    legacyScene: Sky_Stage_4
+    resourcePath: MazeStages/Sky/04
+  - terrain: 2
+    level: 5
+    legacyScene: Sky_Stage_5
+    resourcePath: MazeStages/Sky/05
+  - terrain: 2
+    level: 6
+    legacyScene: Sky_Stage_6
+    resourcePath: MazeStages/Sky/06
+  - terrain: 2
+    level: 7
+    legacyScene: Sky_Stage_7
+    resourcePath: MazeStages/Sky/07
+  - terrain: 2
+    level: 8
+    legacyScene: Sky_Stage_8
+    resourcePath: MazeStages/Sky/08
+  - terrain: 4
+    level: 1
+    legacyScene: Season_Stage_1
+    resourcePath: MazeStages/Season/01
+  - terrain: 5
+    level: 1
+    legacyScene: AsterRelay_Stage_1
+    resourcePath: MazeStages/AsterRelay/01

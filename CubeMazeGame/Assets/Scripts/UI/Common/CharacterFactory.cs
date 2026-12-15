@@ -2,10 +2,12 @@ using UnityEngine;
 
 public static class CharacterFactory
 {
-    public static Player CreatePlayer(string name)
+    public static Player CreatePlayer(string name, Transform spawn)
     {
         var prefab = Resources.Load<Player>("Player/InGame/Player_" + (string.IsNullOrEmpty(name) ? "Gray" : name));
-        return Object.Instantiate(prefab, new Vector3(2f, 3f, 2.5f), Quaternion.identity);
+        if (!prefab) prefab = Resources.Load<Player>("Player/InGame/Player_Gray");
+        return spawn ? Object.Instantiate(prefab, spawn.position, spawn.rotation)
+            : Object.Instantiate(prefab, new Vector3(2f, 3f, 2.5f), Quaternion.identity);
     }
 
     public static GameObject Create(string name, bool right)

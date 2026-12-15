@@ -33,24 +33,22 @@ namespace MazeSelect
             });
         }
 
-        public bool CostsStamina(int index, int current) =>
-            SeasonStaminaService.RequiresStamina(index + 1, current);
-
-        public bool IsSeason(int terrain, int index) => Stages.Stage(terrain, index).sceneName.Contains("Season");
+        public bool CostsStamina(int level, int current) =>
+            SeasonStaminaService.RequiresStamina(level, current);
 
         public void PrepareRanking(MazeTerrain terrain, int level, List<MazeRankingReward> rewards) =>
             RankingDataTransfer.Set(terrain, level, rewards);
 
-        public string PrepareGame(int terrain, int index)
+        public void PrepareGame(MazeData stage, string character)
         {
-            var stage = Stages.Stage(terrain, index);
+            InGameDataTransfer.isPreview = false;
+            InGameDataTransfer.clearTime = default;
             InGameDataTransfer.mazeTerrain = stage.terrain;
-            InGameDataTransfer.mazeLevel = index + 1;
-            InGameDataTransfer.useCharacter = InternalData.GetUseCharacterName();
+            InGameDataTransfer.mazeLevel = stage.levelNumber;
+            InGameDataTransfer.useCharacter = character;
             InGameDataTransfer.mazeExp = stage.exp;
             InGameDataTransfer.fullScreenMaxCount = stage.fullScreenMaxCount;
             InGameDataTransfer.mazeRankingRewards = stage.rankingRewards;
-            return stage.sceneName;
         }
     }
 }

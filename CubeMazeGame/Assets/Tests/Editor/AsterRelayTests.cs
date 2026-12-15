@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 public class AsterRelayTests
 {
-    private const string Path = "Assets/Scenes/InGameScenes/AsterRelay/AsterRelay_Stage_1.unity";
+    private const string Path = "Assets/Scenes/InGameScenes/MazePlayScene.unity";
 
     private static List<MazeDataForJson> Catalog(params MazeDataForJson[] stages)
     {
@@ -61,14 +61,18 @@ public class AsterRelayTests
         if (opened) scene = EditorSceneManager.OpenScene(Path, OpenSceneMode.Additive);
         try
         {
-            Assert.AreEqual(MazeDataManager.AsterRelayScene, scene.name);
+            Assert.AreEqual(StageLoader.SceneName, scene.name);
             var roots = scene.GetRootGameObjects();
-            var goal = roots.SelectMany(r => r.GetComponentsInChildren<Goal>()).Single();
-            var marker = roots.Single(r => r.name == "AsterRelay_Stage").transform.Find("Goal");
-            Assert.AreEqual(marker.position.x, goal.transform.position.x);
-            Assert.AreEqual(marker.position.z, goal.transform.position.z);
+            var bootstrap = roots.Select(r => r.GetComponent<MazePlayBootstrap>()).Single(b => b);
+            Assert.IsFalse(bootstrap.gameFunction.activeSelf);
+            var goal = bootstrap.goal;
+            var entry = StageCatalog.Load().Resolve(MazeTerrain.AsterRelay, 1);
+            var stage = Resources.Load<GameObject>(entry.resourcePath).GetComponent<MazeStage>();
+            var marker = stage.transform.Find("AsterRelay_Stage/Goal");
+            Assert.AreEqual(marker.position.x, stage.goalAnchor.position.x);
+            Assert.AreEqual(marker.position.z, stage.goalAnchor.position.z);
             Assert.IsTrue(goal.GetComponent<Collider>().enabled);
-            Assert.IsFalse(goal.GetComponent<Renderer>().enabled);
+            Assert.IsFalse(stage.showGoalFloor);
             using (var serialized = new SerializedObject(goal))
             {
                 Assert.IsNotNull(serialized.FindProperty("gameManager").objectReferenceValue);

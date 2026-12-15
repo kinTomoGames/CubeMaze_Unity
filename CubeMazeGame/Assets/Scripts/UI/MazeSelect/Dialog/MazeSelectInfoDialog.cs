@@ -1,5 +1,3 @@
-
-
 using System.Collections.Generic;
 using Data;
 using TMPro;
@@ -10,7 +8,7 @@ namespace MazeSelect
 {
     public interface IMazeSelectInfoDialogDelegate
     {
-        public void OnClickDialogButton(bool isOk, int dataIndex);
+        public void OnClickDialogButton(bool isOk, int level);
         public void OnClickRankingButton(MazeTerrain terrain, int level, List<MazeRankingReward> mazeRankingRewards);
     }
 
@@ -43,10 +41,10 @@ namespace MazeSelect
         private IMazeSelectInfoDialogDelegate dialogDelegate;
 
         private MazeTerrain mazeTerrain;
-        private int dataIndex = -1;
+        private int level = -1;
         private List<MazeRankingReward> mazeRankingRewards;
 
-        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, bool consumes, List<MazeRankingReward> mazeRankingRewards)
+        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int level, int fullScreenMaxCount, bool consumes, List<MazeRankingReward> mazeRankingRewards)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
@@ -54,15 +52,14 @@ namespace MazeSelect
             rankingButton.onClick.AddListener(OnRankingButton);
 
             bool isSeason = terrain == MazeTerrain.Season;
-            int mazeLevel = dataIndex + 1;
 
             this.mazeRankingRewards = mazeRankingRewards;
 
             this.terrainText.text = terrainText;
 
-            this.mapFullScreenMaxCountText.text = string.Format("マップ拡大上限回数 {0}", fullScreenMaxCount.ToString());
+            this.mapFullScreenMaxCountText.text = $"マップ拡大  {fullScreenMaxCount}回まで";
 
-            string mazeImagePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), mazeLevel);
+            string mazeImagePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), level);
 
             if (isSeason)
             {
@@ -77,14 +74,14 @@ namespace MazeSelect
                 // シーズン以外の場合
                 mazeLevelTextArea.SetActive(true);
                 seasonStaminaConsumingTextArea.SetActive(false);
-                this.levelText.text = string.Format("Lv. {0}", mazeLevel.ToString());
+                this.levelText.text = string.Format("Lv. {0}", level.ToString());
             }
 
             this.mazeImage.sprite = Resources.Load<Sprite>(mazeImagePath);
 
             this.dialogDelegate = dialogDelegate;
             this.mazeTerrain = terrain;
-            this.dataIndex = dataIndex;
+            this.level = level;
         }
 
         private void OnDisable()
@@ -94,7 +91,7 @@ namespace MazeSelect
 
         private void OnRankingButton()
         {
-            dialogDelegate.OnClickRankingButton(mazeTerrain, dataIndex + 1, mazeRankingRewards);
+            dialogDelegate.OnClickRankingButton(mazeTerrain, level, mazeRankingRewards);
         }
 
         /// <summary>
@@ -102,7 +99,7 @@ namespace MazeSelect
         /// </summary>
         private void OnOkButton()
         {
-            dialogDelegate.OnClickDialogButton(true, dataIndex);
+            dialogDelegate.OnClickDialogButton(true, level);
         }
 
         /// <summary>
@@ -110,7 +107,7 @@ namespace MazeSelect
         /// </summary>
         private void OnCancelButton()
         {
-            dialogDelegate.OnClickDialogButton(false, dataIndex);
+            dialogDelegate.OnClickDialogButton(false, level);
         }
     }
 }

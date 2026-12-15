@@ -18,11 +18,15 @@ public abstract class ScreenView : MonoBehaviour
 
     public void SetLoading(bool active) => loadingView.SetActive(active);
 
-    public void ShowError(IErrorDialog listener)
+    public void HideError() => errorDialogBackground.SetActive(false);
+
+    public void ShowError(IErrorDialog listener) => ShowError(listener, null);
+
+    public void ShowError(IErrorDialog listener, string message)
     {
         SetLoading(false);
         if (errorDialogBackground.activeSelf) return;
-        errorDialog.Init(listener);
+        errorDialog.Init(listener, message);
         errorDialogBackground.SetActive(true);
     }
 }

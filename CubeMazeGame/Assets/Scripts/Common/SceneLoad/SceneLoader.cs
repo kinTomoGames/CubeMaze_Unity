@@ -1,4 +1,3 @@
-﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -43,26 +42,24 @@ public class SceneLoader : MonoBehaviour
     /// <param name="sceneName">遷移先のシーン名</param>
     public void LoadSceneAsync(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
     {
-        if (SceneManager.GetSceneByName(sceneName) != null)
-        {
-            StartCoroutine(LoadSceneCoroutine(sceneName, mode));
-        }
-        else
-        {
-            Debug.LogError($"Scene {sceneName} is not.");
-        }
+        if (!TryLoadSceneAsync(sceneName, mode))
+            Debug.LogError($"Scene {sceneName} cannot be loaded.");
     }
 
-    private IEnumerator LoadSceneCoroutine(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
+    public bool TryLoadSceneAsync(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
     {
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, mode);
-        while (!asyncLoad.isDone)
+        if (!Application.CanStreamedLevelBeLoaded(sceneName)) return false;
+        try
         {
-            yield return null; // ロードが完了するまで待つ
+            return SceneManager.LoadSceneAsync(sceneName, mode) != null;
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error);
+            return false;
         }
     }
 
-    // シーンを閉じる（アンロードする）
     public void UnloadAdditiveScene(string sceneName)
     {
         if (SceneManager.GetSceneByName(sceneName).isLoaded)

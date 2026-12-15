@@ -19,6 +19,7 @@ namespace MazeSelect
         public bool IsAnimation();
         public void SelectMaze(int dataIndex);
         public bool GetIsOpenMaze(int dataIndex);
+        int GetLevelNumber(int index);
     }
 
     public class MazeSelectPresenter : MonoBehaviour
@@ -40,6 +41,13 @@ namespace MazeSelect
         private bool isCompletedHeaderInitProcess;
         private bool isCompletedMazeSelectInitProcess;
         private bool entering;
+        private bool stageError;
+        private bool awaitingReward;
+        private MazeData selected;
+        private MazeStage prepared;
+        private string character;
+
+        public int GetLevelNumber(int index) => model.Stages.Stage(selectedThumbnailIndex, index).levelNumber;
 
         public bool IsAnimation() => isOverViewAnimation;
         public void SetSelectedThumbnailIndex(int index) => selectedThumbnailIndex = index;
@@ -112,43 +120,100 @@ namespace MazeSelect
 
         public void SelectMaze(int dataIndex)
         {
+            if (entering) return;
             var stage = model.Stages.Stage(selectedThumbnailIndex, dataIndex);
             if (!stage.isOpen)
             {
                 view.ShowLocked(this, stage.openCondition);
                 return;
             }
-            var name = MazeSelectManager.GetMazeTextName(stage.terrain, dataIndex + 1);
-            view.ShowInfo(this, stage.terrain, name, dataIndex, stage.fullScreenMaxCount,
-                model.CostsStamina(dataIndex, inSeasonNumber), stage.rankingRewards);
+            if (selected != stage) prepared = null;
+            selected = stage;
+            var name = MazeSelectManager.GetMazeTextName(stage.terrain, stage.levelNumber);
+            view.ShowInfo(this, stage.terrain, name, stage.levelNumber, stage.fullScreenMaxCount,
+                model.CostsStamina(stage.levelNumber, inSeasonNumber), stage.rankingRewards);
         }
 
-        public void OnClickDialogButton(bool isOk, int dataIndex)
+        public void OnClickDialogButton(bool isOk, int level)
         {
+            if (entering || selected == null || selected.levelNumber != level) return;
             if (!isOk)
             {
+                prepared = null;
+                selected = null;
                 view.HideInfo();
                 return;
             }
-            if (entering) return;
+
             entering = true;
-            view.HideBanner();
-            view.SetLoading(true);
-            if (!model.IsSeason(selectedThumbnailIndex, dataIndex))
+            if (prepared)
             {
-                LoadInGameScene(dataIndex);
+                view.HideBanner();
+                view.SetLoading(true);
+                EnterPreparedStage();
                 return;
             }
-            model.EnterSeason(dataIndex + 1, entry =>
+            character = InternalData.GetUseCharacterName();
+            view.HideBanner();
+            view.SetLoading(true);
+            if (!SceneLoader.Instance || !Application.CanStreamedLevelBeLoaded(StageLoader.SceneName))
             {
-                if (!this) return;
-                if (entry == SeasonEntry.Start) { LoadInGameScene(dataIndex); return; }
-                entering = false;
-                if (entry == SeasonEntry.Failed) { view.ShowError(this); return; }
+                FailStage();
+                return;
+            }
+
+            // 入場処理より先にPrefabを確保し、未収録コースでの消費を防ぐ。
+            StartCoroutine(StageLoader.Load(selected.terrain, level, OnPrepared));
+        }
+
+        private void OnPrepared(MazeStage stage)
+        {
+            if (!this || !entering) return;
+            if (!stage) { FailStage(); return; }
+            prepared = stage;
+            if (selected.terrain != MazeTerrain.Season)
+            {
+                EnterPreparedStage();
+                return;
+            }
+
+            model.EnterSeason(selected.levelNumber, entry =>
+            {
+                if (!this || !entering) return;
+                if (entry == SeasonEntry.Start) { EnterPreparedStage(); return; }
+                if (entry == SeasonEntry.Failed)
+                {
+                    prepared = null;
+                    entering = false;
+                    view.ShowError(this);
+                    return;
+                }
+                awaitingReward = true;
                 view.SetLoading(false);
                 view.ShowBanner(AdPosition.BottomRight);
-                view.ShowReward(this, dataIndex + 1);
+                view.ShowReward(this, selected.levelNumber);
             });
+        }
+
+        private void FailStage()
+        {
+            stageError = true;
+            view.ShowError(this, prepared ? "迷路を開始できませんでした。もう一度スタートを押してください。"
+                : "迷路を読み込めませんでした。別の迷路を選択してください。");
+        }
+
+        private void EnterPreparedStage()
+        {
+            model.PrepareGame(selected, character);
+            StageLoader.Prepare(prepared);
+            if (!SceneLoader.Instance.TryLoadSceneAsync(StageLoader.SceneName))
+            {
+                StageLoader.Take();
+                FailStage();
+                return;
+            }
+            BgmManager.Instance.StopPlayingBgm();
+            prepared = null;
         }
 
         public void OnClickCloseButton()
@@ -168,14 +233,6 @@ namespace MazeSelect
             SceneLoader.Instance.LoadSceneAsync(sceneName, mode);
         }
 
-        public void LoadInGameScene(int dataIndex)
-        {
-            BgmManager.Instance.StopPlayingBgm();
-            view.HideBanner();
-            var sceneName = model.PrepareGame(selectedThumbnailIndex, dataIndex);
-            SceneLoader.Instance.LoadSceneAsync(sceneName);
-        }
-
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
         {
             if (!isSuccess)
@@ -189,29 +246,46 @@ namespace MazeSelect
 
         public void OnClickAdMobRewardDialogButton(bool isOk, int selectSeason)
         {
+            if (!awaitingReward || selectSeason != selected.levelNumber) return;
+            awaitingReward = false;
+            view.HideReward();
             if (!isOk)
             {
-                view.HideReward();
+                entering = false;
+                prepared = null;
                 return;
             }
+
+            view.SetLoading(true);
             BgmManager.Instance.StopPlayingBgm();
             view.HideBanner();
             view.PlayReward(success =>
             {
-                if (!this) return;
+                if (!this || !prepared) return;
                 if (!success)
                 {
                     BgmManager.Instance.PlayOutGameBgm(false);
-                    view.ShowBanner(AdPosition.BottomRight);
-                    view.ShowError(this);
+                    prepared = null;
+                    stageError = true;
+                    view.ShowError(this, "広告を視聴できませんでした。もう一度お試しください。");
                     return;
                 }
-                LoadInGameScene(selectSeason - 1);
+                EnterPreparedStage();
             });
         }
 
         public void OnClickErrorDialogButton()
         {
+            if (stageError)
+            {
+                stageError = false;
+                view.HideError();
+                // 同じ選択の再試行では許可済みの入場を使い、広告・スタミナ判定を繰り返さない。
+                entering = false;
+                if (!prepared) view.HideInfo();
+                view.ShowBanner(AdPosition.BottomRight);
+                return;
+            }
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

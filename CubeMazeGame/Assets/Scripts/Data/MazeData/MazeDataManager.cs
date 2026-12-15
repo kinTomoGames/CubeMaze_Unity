@@ -4,6 +4,8 @@ using API;
 using Data;
 using PlayFab;
 using PlayFab.ClientModels;
+using System.Linq;
+using UnityEngine;
 
 public static class MazeDataManager
 {
@@ -55,11 +57,23 @@ public static class MazeDataManager
                     return;
                 }
 
+                var catalog = StageCatalog.Load();
+                if (!catalog) { callback(false, null, -1); return; }
+                var duplicates = stages.Where(s => s != null)
+                    .GroupBy(s => (s.terrain, s.level_number))
+                    .Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet();
                 var available = new List<MazeData>(stages.Count);
                 foreach (var stage in stages)
                 {
                     if (!MazeRules.TryTerrain(stage?.terrain, out var terrain)
-                        || string.IsNullOrWhiteSpace(stage.scene_name) || !MazeRules.Visible(terrain, stage.level_number, current.season)) continue;
+                        || !MazeRules.Visible(terrain, stage.level_number, current.season)) continue;
+
+                    if (duplicates.Contains((stage.terrain, stage.level_number)) ||
+                        catalog.Resolve(terrain, stage.level_number, stage.scene_name) == null)
+                    {
+                        Debug.LogWarning($"未収録・重複または設定不一致: {terrain} Lv.{stage.level_number}");
+                        continue;
+                    }
 
                     bool open = MazeRules.Open(terrain, stage.level_number, InternalData.GetMazeClearLevel);
                     available.Add(new MazeData(stage.id, stage.level_number, stage.scene_name, terrain,

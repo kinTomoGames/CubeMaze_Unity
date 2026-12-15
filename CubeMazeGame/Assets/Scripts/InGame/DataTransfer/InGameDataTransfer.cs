@@ -6,6 +6,8 @@ using Data;
 /// </summary>
 public static class InGameDataTransfer
 {
+    public static bool isPreview;
+
     // 使用キャラ
     public static string useCharacter;
 
