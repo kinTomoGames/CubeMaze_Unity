@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Data;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -107,7 +108,7 @@ namespace Api
                 error =>
                 {
                     // 新規コースは最初の記録が登録されるまで統計が存在しない場合がある。
-                    bool empty = terrain == MazeTerrain.AsterRelay &&
+                    bool empty = MazeRules.LocalCourses.Contains(terrain) &&
                         (error.Error == PlayFabErrorCode.StatisticNotFound || error.Error == PlayFabErrorCode.LeaderboardNotFound);
                     callback(empty, empty ? new List<PlayerLeaderboardEntry>() : null);
                 });

@@ -45,7 +45,17 @@ namespace Data
                 case MazeTerrain.Season:
                     return string.Format("シーズン {0}", levelIndex);
                 case MazeTerrain.AsterRelay:
-                    return "Aster Relay";
+                    return "星の回廊";
+                case MazeTerrain.CrownSpire:
+                    return "天空の城";
+                case MazeTerrain.NovaOrbit:
+                    return "星環基地";
+                case MazeTerrain.CoralVault:
+                    return "深海都市";
+                case MazeTerrain.SakuraGrid:
+                    return "電脳桜庭";
+                case MazeTerrain.HelioForge:
+                    return "太陽炉";
                 default:
                     return "";
             }

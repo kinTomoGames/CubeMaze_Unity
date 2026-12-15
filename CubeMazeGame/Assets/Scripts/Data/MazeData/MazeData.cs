@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace Data
@@ -17,7 +17,12 @@ namespace Data
 
         // シーズン系
         Season,
-        AsterRelay
+        AsterRelay,
+        CrownSpire,
+        NovaOrbit,
+        CoralVault,
+        SakuraGrid,
+        HelioForge
     }
 
     /// <summary>

@@ -149,3 +149,191 @@ MonoBehaviour:
     level: 1
     legacyScene: AsterRelay_Stage_1
     resourcePath: MazeStages/AsterRelay/01
+  - terrain: 6
+    level: 1
+    legacyScene: CrownSpire_Stage_1
+    resourcePath: MazeStages/CrownSpire/01
+  - terrain: 7
+    level: 1
+    legacyScene: NovaOrbit_Stage_1
+    resourcePath: MazeStages/NovaOrbit/01
+  - terrain: 8
+    level: 1
+    legacyScene: CoralVault_Stage_1
+    resourcePath: MazeStages/CoralVault/01
+  - terrain: 9
+    level: 1
+    legacyScene: SakuraGrid_Stage_1
+    resourcePath: MazeStages/SakuraGrid/01
+  - terrain: 10
+    level: 1
+    legacyScene: HelioForge_Stage_1
+    resourcePath: MazeStages/HelioForge/01
+  - terrain: 5
+    level: 2
+    legacyScene: AsterRelay_Stage_2
+    resourcePath: MazeStages/AsterRelay/02
+  - terrain: 5
+    level: 3
+    legacyScene: AsterRelay_Stage_3
+    resourcePath: MazeStages/AsterRelay/03
+  - terrain: 5
+    level: 4
+    legacyScene: AsterRelay_Stage_4
+    resourcePath: MazeStages/AsterRelay/04
+  - terrain: 5
+    level: 5
+    legacyScene: AsterRelay_Stage_5
+    resourcePath: MazeStages/AsterRelay/05
+  - terrain: 5
+    level: 6
+    legacyScene: AsterRelay_Stage_6
+    resourcePath: MazeStages/AsterRelay/06
+  - terrain: 5
+    level: 7
+    legacyScene: AsterRelay_Stage_7
+    resourcePath: MazeStages/AsterRelay/07
+  - terrain: 5
+    level: 8
+    legacyScene: AsterRelay_Stage_8
+    resourcePath: MazeStages/AsterRelay/08
+  - terrain: 6
+    level: 2
+    legacyScene: CrownSpire_Stage_2
+    resourcePath: MazeStages/CrownSpire/02
+  - terrain: 6
+    level: 3
+    legacyScene: CrownSpire_Stage_3
+    resourcePath: MazeStages/CrownSpire/03
+  - terrain: 6
+    level: 4
+    legacyScene: CrownSpire_Stage_4
+    resourcePath: MazeStages/CrownSpire/04
+  - terrain: 6
+    level: 5
+    legacyScene: CrownSpire_Stage_5
+    resourcePath: MazeStages/CrownSpire/05
+  - terrain: 6
+    level: 6
+    legacyScene: CrownSpire_Stage_6
+    resourcePath: MazeStages/CrownSpire/06
+  - terrain: 6
+    level: 7
+    legacyScene: CrownSpire_Stage_7
+    resourcePath: MazeStages/CrownSpire/07
+  - terrain: 6
+    level: 8
+    legacyScene: CrownSpire_Stage_8
+    resourcePath: MazeStages/CrownSpire/08
+  - terrain: 7
+    level: 2
+    legacyScene: NovaOrbit_Stage_2
+    resourcePath: MazeStages/NovaOrbit/02
+  - terrain: 7
+    level: 3
+    legacyScene: NovaOrbit_Stage_3
+    resourcePath: MazeStages/NovaOrbit/03
+  - terrain: 7
+    level: 4
+    legacyScene: NovaOrbit_Stage_4
+    resourcePath: MazeStages/NovaOrbit/04
+  - terrain: 7
+    level: 5
+    legacyScene: NovaOrbit_Stage_5
+    resourcePath: MazeStages/NovaOrbit/05
+  - terrain: 7
+    level: 6
+    legacyScene: NovaOrbit_Stage_6
+    resourcePath: MazeStages/NovaOrbit/06
+  - terrain: 7
+    level: 7
+    legacyScene: NovaOrbit_Stage_7
+    resourcePath: MazeStages/NovaOrbit/07
+  - terrain: 7
+    level: 8
+    legacyScene: NovaOrbit_Stage_8
+    resourcePath: MazeStages/NovaOrbit/08
+  - terrain: 8
+    level: 2
+    legacyScene: CoralVault_Stage_2
+    resourcePath: MazeStages/CoralVault/02
+  - terrain: 8
+    level: 3
+    legacyScene: CoralVault_Stage_3
+    resourcePath: MazeStages/CoralVault/03
+  - terrain: 8
+    level: 4
+    legacyScene: CoralVault_Stage_4
+    resourcePath: MazeStages/CoralVault/04
+  - terrain: 8
+    level: 5
+    legacyScene: CoralVault_Stage_5
+    resourcePath: MazeStages/CoralVault/05
+  - terrain: 8
+    level: 6
+    legacyScene: CoralVault_Stage_6
+    resourcePath: MazeStages/CoralVault/06
+  - terrain: 8
+    level: 7
+    legacyScene: CoralVault_Stage_7
+    resourcePath: MazeStages/CoralVault/07
+  - terrain: 8
+    level: 8
+    legacyScene: CoralVault_Stage_8
+    resourcePath: MazeStages/CoralVault/08
+  - terrain: 9
+    level: 2
+    legacyScene: SakuraGrid_Stage_2
+    resourcePath: MazeStages/SakuraGrid/02
+  - terrain: 9
+    level: 3
+    legacyScene: SakuraGrid_Stage_3
+    resourcePath: MazeStages/SakuraGrid/03
+  - terrain: 9
+    level: 4
+    legacyScene: SakuraGrid_Stage_4
+    resourcePath: MazeStages/SakuraGrid/04
+  - terrain: 9
+    level: 5
+    legacyScene: SakuraGrid_Stage_5
+    resourcePath: MazeStages/SakuraGrid/05
+  - terrain: 9
+    level: 6
+    legacyScene: SakuraGrid_Stage_6
+    resourcePath: MazeStages/SakuraGrid/06
+  - terrain: 9
+    level: 7
+    legacyScene: SakuraGrid_Stage_7
+    resourcePath: MazeStages/SakuraGrid/07
+  - terrain: 9
+    level: 8
+    legacyScene: SakuraGrid_Stage_8
+    resourcePath: MazeStages/SakuraGrid/08
+  - terrain: 10
+    level: 2
+    legacyScene: HelioForge_Stage_2
+    resourcePath: MazeStages/HelioForge/02
+  - terrain: 10
+    level: 3
+    legacyScene: HelioForge_Stage_3
+    resourcePath: MazeStages/HelioForge/03
+  - terrain: 10
+    level: 4
+    legacyScene: HelioForge_Stage_4
+    resourcePath: MazeStages/HelioForge/04
+  - terrain: 10
+    level: 5
+    legacyScene: HelioForge_Stage_5
+    resourcePath: MazeStages/HelioForge/05
+  - terrain: 10
+    level: 6
+    legacyScene: HelioForge_Stage_6
+    resourcePath: MazeStages/HelioForge/06
+  - terrain: 10
+    level: 7
+    legacyScene: HelioForge_Stage_7
+    resourcePath: MazeStages/HelioForge/07
+  - terrain: 10
+    level: 8
+    legacyScene: HelioForge_Stage_8
+    resourcePath: MazeStages/HelioForge/08

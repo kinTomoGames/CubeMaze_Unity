@@ -17,22 +17,30 @@ public static class MazeDataManager
         var stages = TitleJson.Read<MazeDataForJsonList>(titleData, "MazeData")?.MazeData;
         if (stages == null || stages.Count == 0) return stages;
 
-        string terrain = MazeRules.Name(MazeTerrain.AsterRelay);
-        if (stages.Exists(s => s?.scene_name == AsterRelayScene ||
-            (s?.terrain == terrain && s.level_number == 1))) return stages;
-
-        // 配信開始までは同じ8×8のスカイ Lv.1の報酬とマップ拡大回数を利用する。
-        var sky = stages.Find(s => s?.terrain == MazeRules.Name(MazeTerrain.Sky) && s.level_number == 1);
-        stages.Add(new MazeDataForJson
+        // 未配信のローカルコースだけを補完し、配信済みの報酬設定を優先する。
+        foreach (var course in MazeRules.LocalCourses)
         {
-            id = AsterRelayScene,
-            terrain = terrain,
-            level_number = 1,
-            scene_name = AsterRelayScene,
-            exp = sky?.exp ?? 0,
-            full_screen_max_count = sky?.full_screen_max_count ?? 1,
-            open_condition = string.Empty
-        });
+            string terrain = MazeRules.Name(course);
+            for (int level = 1; level <= MazeRules.LocalLevelCount; level++)
+            {
+                string scene = $"{terrain}_Stage_{level}";
+                if (stages.Exists(s => s?.scene_name == scene ||
+                    (s?.terrain == terrain && s.level_number == level))) continue;
+
+                var sky = stages.Find(s => s?.terrain == MazeRules.Name(MazeTerrain.Sky) && s.level_number == level);
+                stages.Add(new MazeDataForJson
+                {
+                    id = scene,
+                    terrain = terrain,
+                    level_number = level,
+                    scene_name = scene,
+                    exp = sky?.exp ?? 0,
+                    full_screen_max_count = sky?.full_screen_max_count ?? 1,
+                    open_condition = level == 1 ? string.Empty :
+                        $"{MazeSelectManager.GetMazeTextName(course, level)} Lv.{level - 1}をクリアで解放"
+                });
+            }
+        }
         return stages;
     }
 
@@ -75,7 +83,7 @@ public static class MazeDataManager
                         continue;
                     }
 
-                    bool open = MazeRules.Open(terrain, stage.level_number, InternalData.GetMazeClearLevel);
+                    bool open = MazeRules.CanSelect(terrain, stage.level_number, InternalData.GetMazeClearLevel);
                     available.Add(new MazeData(stage.id, stage.level_number, stage.scene_name, terrain,
                         stage.exp, stage.full_screen_max_count, open, stage.open_condition,
                         terrain == MazeTerrain.Season ? stage.ranking_Rewards : null));

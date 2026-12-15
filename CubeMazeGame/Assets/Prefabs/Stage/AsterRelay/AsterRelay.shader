@@ -117,7 +117,7 @@ Shader "CubeMaze/Aster Relay" {
    return c;
  }
  // Per-cell edge flags (north, east, south, west) mask the virtual reflections.
- float3 deck(float3 p,float3 eye,float4 edges,float3 hue){
+ float3 deck(float3 p,float3 eye,float4 edges,float3 hue,float goal){
    float2 v=frac(p.xz*.25)*4.-2.;
    float2 a=abs(v);
    float2 nearSide=2.-a;
@@ -143,7 +143,7 @@ Shader "CubeMaze/Aster Relay" {
    refl+=glow(abs(crossPos)-1.38,.085)*.20*step(height,3.2);
    c+=hue*hit*refl*saturate(1.25-eye.y);
    c+=float3(.055,.075,.12)*pow(1.-saturate(eye.y),2.);
-   float2 delta=p.xz-float2(30.,30.);
+   float2 delta=p.xz-goal;
    c+=float3(1.,.53,.07)*(.7*glow(length(delta)-1.45,.14)+.33*glow(abs(delta.x)-1.42,.21)*saturate(1.+delta.y*.2)*step(delta.y,1.7));
    c+=float3(.95,.55,.16)*.30*glow(delta.x,.45)*glow(delta.y+1.36,.82);
    c+=float3(.065,.85,1)*.45*glow(length(p.xz-2.)-1.28,.13);
@@ -153,6 +153,7 @@ Shader "CubeMaze/Aster Relay" {
  float4 frag(varyingData i):SV_Target{
    float3 p=i.p, n=normalize(i.n), eye=normalize(i.eye);
    float mode=i.mode.x;
+   float goal=max(30.,i.mode.y);
    float3 hue=spectrum(p.xz);
    float3 c=i.tint.rgb;
    float pulse=1.+.15*_Pulse*sin(_Time.y*1.8+p.x*.5+p.z*.33);
@@ -175,14 +176,14 @@ Shader "CubeMaze/Aster Relay" {
      c=lerp(c,float3(.18,.22,.49),saturate(.26-p.y*.033));
      c=lerp(c,haze,smoothstep(13.,45.,-p.y));
    }
-   else if(mode>3.5) c=deck(p,eye,i.edges,hue);
+   else if(mode>3.5) c=deck(p,eye,i.edges,hue,goal);
    else if(mode>2.5){
      float x=frac((abs(n.x)>.5?p.z:p.x)*.25)*4.-2.;
      float2 sector=floor((p.xz+abs(n.xz)*.5)/4.);
      float variant=hash(sector+float2(5.,3.));
      if(sector.x==0. && sector.y==4.)variant=.87;
      c=panel(x,p.y,hue,variant);
-     float lightDistance=length(p-float3(30.,1.82,31.24));
+     float lightDistance=length(p-float3(goal,1.82,goal+1.24));
      c+=float3(1,.47,.074)*glow(lightDistance-1.53,.45)*.6;
      c+=.13*pow(saturate(1.-abs(dot(n,eye))),3.);
    }
